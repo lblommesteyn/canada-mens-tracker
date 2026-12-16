@@ -35,7 +35,7 @@ jobs:
           key: raw-${{ github.run_id }}
           restore-keys: raw-
       - name: First run starts from the saved season so far
-        run: test -d data/raw/games/acb || tar -xzf data/seed.tar.gz
+        run: test -d data/raw/games/usports_hoops || tar -xzf data/seed.tar.gz
       - run: python -u build.py
       - run: python check.py
       - uses: actions/configure-pages@v5
