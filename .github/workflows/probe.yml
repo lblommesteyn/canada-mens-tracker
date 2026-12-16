@@ -1,9 +1,0 @@
-name: Probe
-on: workflow_dispatch
-jobs:
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          curl -s -A "mens-tracker/0.1" -D /tmp/h -o /tmp/x "https://usportshoops.ca/history/seasongames.php?Gender=MBB&Season=2026-27&Sort=DESC"
-          head -12 /tmp/h; wc -c /tmp/x; echo "GAMEIDS $(grep -o 'Gameid=' /tmp/x | wc -l)"; echo "TEXT"; sed 's/<[^>]*>/ /g' /tmp/x | tr -s ' \n\r' ' ' | cut -c1-700

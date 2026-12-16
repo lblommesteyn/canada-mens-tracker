@@ -460,7 +460,15 @@ HOOPS = "https://usportshoops.ca"  # Martin Timmerman's archive: one page lists 
 
 
 def usports(start="2026-11-01"):
-    page = get(f"{HOOPS}/history/seasongames.php?Gender=MBB&Season=2026-27&Sort=DESC").text
+    for wait in (0, 20, 60):
+        time.sleep(wait)
+        r = get(f"{HOOPS}/history/seasongames.php?Gender=MBB&Season=2026-27&Sort=DESC")
+        page = r.text
+        if page.count("Gameid=") > 50:
+            break
+        print(f"  U SPORTS: game list came back short (HTTP {r.status_code}, {len(page)} bytes, {page.count('Gameid=')} games), trying again")
+    else:
+        raise ValueError("no game list")
     clean = lambda x: htmlmod.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))).replace("\xa0", " ").strip()
     cells = lambda row: [clean(x) for x in re.split(r"<t[dh][^>]*>", row, flags=re.I)[1:]]
     by = {}
@@ -561,7 +569,10 @@ def collect(only=None):
             continue
         t0 = time.time()
         try:
-            out[name] = [g for g in fn() if (START if name != "CEBL" else "2026-05-01") <= g["d"] <= TODAY.isoformat()]
+            got = fn()
+            if not got:  # a league in mid-season never has zero games
+                raise ValueError("no games returned")
+            out[name] = [g for g in got if (START if name != "CEBL" else "2026-05-01") <= g["d"] <= TODAY.isoformat()]
         except Exception as e:  # noqa: BLE001
             saved = CACHE / f"last_{name}.json"
             print(f"::warning::{name}: FAILED ({type(e).__name__}: {str(e)[:160]})" + (", using the last good pull" if saved.exists() else ""))
