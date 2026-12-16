@@ -14,7 +14,7 @@ mkdir -p data/raw && tar -xzf data/seed.tar.gz      # season so far, so the firs
 
 | File | What it does |
 |---|---|
-| `data/groups.json` | The Watchlist groups (senior pool, age groups). Add or remove names here |
+| `data/groups.json` | The Watchlist groups (senior pool, age groups). Add or remove names here. `prospects` holds school, position, height (inches) and plans for players not yet in a covered league |
 | `data/extra.json` | `[{"name": "..."}]` Canadians to add when their league doesn't list nationality |
 | `data/exclude.json` | Names to leave out: plays for another country, or shares a Canadian's name |
 | `data/not_same_player.json` | A CEBL pro and a U SPORTS player who only share a name |

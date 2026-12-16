@@ -1,10 +1,303 @@
 {
  "Senior pool": {
   "note": "Canada Basketball's June 2026 athlete pool plus the Window 4 and Window 5 rosters",
-  "players": ["Nickeil Alexander-Walker","RJ Barrett","Charles Bediako","Aaron Best","Khem Birch","Dillon Brooks","Marcus Carr","Nate Darling","Luguentz Dort","Shai Gilgeous-Alexander","Kyshawn George","Kur Jongkuch","Mfiondu Kabengele","Thomas Kennedy","Bennedict Mathurin","Leonard Miller","Andrew Nembhard","Ryan Nembhard","Kelly Olynyk","Will Riley","Kassius Robertson","Jackson Rowe","Kyle Wiltjer","Trae Bell-Haynes","Kaza Kajami-Keane","Koby McEwen","David Muenkat","Nick Ongenda","Thomas Scrubb","Keevan Veinot","Enoch Boakye","Javonte Brown","Kadre Gray","Jahvon Henry-Blair","Stefan Smith"]
+  "players": [
+   "Nickeil Alexander-Walker",
+   "RJ Barrett",
+   "Charles Bediako",
+   "Aaron Best",
+   "Khem Birch",
+   "Dillon Brooks",
+   "Marcus Carr",
+   "Nate Darling",
+   "Luguentz Dort",
+   "Shai Gilgeous-Alexander",
+   "Kyshawn George",
+   "Kur Jongkuch",
+   "Mfiondu Kabengele",
+   "Thomas Kennedy",
+   "Bennedict Mathurin",
+   "Leonard Miller",
+   "Andrew Nembhard",
+   "Ryan Nembhard",
+   "Kelly Olynyk",
+   "Will Riley",
+   "Kassius Robertson",
+   "Jackson Rowe",
+   "Kyle Wiltjer",
+   "Trae Bell-Haynes",
+   "Kaza Kajami-Keane",
+   "Koby McEwen",
+   "David Muenkat",
+   "Nick Ongenda",
+   "Thomas Scrubb",
+   "Keevan Veinot",
+   "Enoch Boakye",
+   "Javonte Brown",
+   "Kadre Gray",
+   "Jahvon Henry-Blair",
+   "Stefan Smith"
+  ]
  },
- "U17 / U18 camps 2026": {
-  "note": "Canada Basketball's summer 2026 U18 and U17 training camp lists; most are still in high school",
-  "players": ["Alessandro Acosta-Reyes","Isaac Gonda","Stefan Ilic","Maxime Meyer","Oliver Nadeau","Deng Ngor","Emmanuel Oko-Oboh","Godson Okokoh","Malik Olajuwon","Paul Osaruyi","Lyris Robinson","CJ Roberts","Kyree Taylor","Javion Tyndale","Amari Upshaw","Mateo Vigneault","Kymani Walters","Nathan Yambayamba","Praise Badejo","Kurtis Baumann","Isaiah Clarke","Noah D'Acre","Tristan Edwards","Jordan Fisher","Jérémy Gohier","Isaiah Hamilton","Malik Idbihi","Grady Kapuanya","Illia Maydan","Liam Mitakaro","Ranko Rascanin","Kenyon St. Louis","Malcolm Suleiman","Kingston Thomas","Zane Zilliax"]
+ "U18 (2026)": {
+  "note": "Canada's 2026 U18 camp and AmeriCup champions",
+  "link": "https://www.fiba.basketball/en/events/fiba-u18-americup-2026/teams/canada",
+  "players": [
+   "Alessandro Acosta-Reyes",
+   "Isaac Gonda",
+   "Stefan Ilic",
+   "Maxime Meyer",
+   "Oliver Nadeau",
+   "Deng Ngor",
+   "Emmanuel Oko-Oboh",
+   "Godson Okokoh",
+   "Malik Olajuwon",
+   "Paul Osaruyi",
+   "Lyris Robinson",
+   "CJ Roberts",
+   "Kyree Taylor",
+   "Javion Tyndale",
+   "Amari Upshaw",
+   "Mateo Vigneault",
+   "Kymani Walters",
+   "Nathan Yambayamba",
+   "Settimo Yugu"
+  ],
+  "prospects": {
+   "Alessandro Acosta-Reyes": {
+    "home": "Etobicoke, ON",
+    "role": "Training camp"
+   },
+   "Isaac Gonda": {
+    "pos": "C",
+    "ht": 81,
+    "home": "Toronto, ON",
+    "role": "Training camp"
+   },
+   "Stefan Ilic": {
+    "pos": "F",
+    "ht": 81,
+    "school": "Tri-City Prep",
+    "home": "Kitchener, ON",
+    "role": "U18 AmeriCup, gold medal",
+    "next": "Signed with George Washington for 2027-28"
+   },
+   "Maxime Meyer": {
+    "pos": "C",
+    "home": "Toronto, ON",
+    "role": "U18 AmeriCup, gold medal"
+   },
+   "Oliver Nadeau": {
+    "pos": "G",
+    "home": "Halifax, NS",
+    "role": "Training camp"
+   },
+   "Deng Ngor": {
+    "home": "Grande Prairie, AB",
+    "role": "U18 AmeriCup, gold medal"
+   },
+   "Emmanuel Oko-Oboh": {
+    "pos": "F",
+    "home": "Ottawa, ON",
+    "role": "U18 AmeriCup, gold medal"
+   },
+   "Godson Okokoh": {
+    "pos": "F",
+    "ht": 80,
+    "school": "Royal Crown Academic School",
+    "home": "Ottawa, ON",
+    "role": "U18 AmeriCup, gold medal"
+   },
+   "Malik Olajuwon": {
+    "pos": "G",
+    "ht": 77,
+    "home": "Houston, TX",
+    "role": "U18 AmeriCup, gold medal"
+   },
+   "Paul Osaruyi": {
+    "pos": "F",
+    "ht": 81,
+    "school": "Dream City Christian School",
+    "home": "Scarborough, ON",
+    "role": "Training camp"
+   },
+   "Lyris Robinson": {
+    "home": "Houston, TX",
+    "role": "U18 AmeriCup, gold medal, All-Star Five"
+   },
+   "CJ Roberts": {
+    "pos": "G",
+    "ht": 68,
+    "home": "Chatham, ON",
+    "role": "Training camp"
+   },
+   "Kyree Taylor": {
+    "pos": "G",
+    "ht": 72,
+    "home": "Toronto, ON",
+    "role": "Training camp"
+   },
+   "Javion Tyndale": {
+    "pos": "G",
+    "school": "Montverde Academy",
+    "home": "Mississauga, ON",
+    "role": "U18 AmeriCup, gold medal, tournament MVP"
+   },
+   "Amari Upshaw": {
+    "pos": "G",
+    "ht": 76,
+    "school": "Citadel High",
+    "home": "Halifax, NS",
+    "role": "Training camp"
+   },
+   "Mateo Vigneault": {
+    "pos": "G",
+    "ht": 73,
+    "school": "Élan Chalon (France)",
+    "home": "Chalon-sur-Saône, France",
+    "role": "U18 AmeriCup, gold medal"
+   },
+   "Kymani Walters": {
+    "home": "Toronto, ON",
+    "role": "U18 AmeriCup, gold medal"
+   },
+   "Nathan Yambayamba": {
+    "home": "Edmonton, AB",
+    "role": "U18 AmeriCup, gold medal"
+   },
+   "Settimo Yugu": {
+    "home": "Winnipeg, MB",
+    "role": "U18 AmeriCup, gold medal"
+   }
+  }
+ },
+ "U17 (2026)": {
+  "note": "Canada's 2026 U17 camp and World Cup team",
+  "link": "https://www.fiba.basketball/en/events/fiba-u17-basketball-world-cup-2026/teams/canada",
+  "players": [
+   "Praise Badejo",
+   "Kurtis Baumann",
+   "Isaiah Clarke",
+   "Noah D'Acre",
+   "Tristan Edwards",
+   "Jordan Fisher",
+   "Jérémy Gohier",
+   "Isaiah Hamilton",
+   "Malik Idbihi",
+   "Grady Kapuanya",
+   "Illia Maydan",
+   "Liam Mitakaro",
+   "Ranko Rascanin",
+   "Kenyon St. Louis",
+   "Malcolm Suleiman",
+   "Kingston Thomas",
+   "Zane Zilliax"
+  ],
+  "prospects": {
+   "Praise Badejo": {
+    "pos": "G",
+    "ht": 73,
+    "school": "King Heights Academy",
+    "home": "Vaughan, ON",
+    "role": "U17 World Cup"
+   },
+   "Kurtis Baumann": {
+    "pos": "F",
+    "ht": 82,
+    "school": "Orangeville Prep",
+    "home": "Zephyr, ON",
+    "role": "U17 World Cup"
+   },
+   "Isaiah Clarke": {
+    "pos": "F",
+    "ht": 78,
+    "school": "Triple Balance",
+    "home": "Mississauga, ON",
+    "role": "U17 World Cup"
+   },
+   "Noah D'Acre": {
+    "pos": "G",
+    "ht": 76,
+    "school": "Orangeville Prep",
+    "home": "Mississauga, ON",
+    "role": "U17 World Cup"
+   },
+   "Tristan Edwards": {
+    "pos": "F",
+    "ht": 79,
+    "school": "IMG Academy",
+    "home": "Scarborough, ON",
+    "role": "U17 World Cup"
+   },
+   "Jordan Fisher": {
+    "pos": "G",
+    "ht": 77,
+    "school": "Dream City Christian School",
+    "home": "Oshawa, ON",
+    "role": "U17 World Cup"
+   },
+   "Jérémy Gohier": {
+    "pos": "C",
+    "ht": 90,
+    "school": "Nobel Elite",
+    "home": "Laval, QC",
+    "role": "U17 World Cup"
+   },
+   "Isaiah Hamilton": {
+    "pos": "F",
+    "ht": 78,
+    "school": "Crestwood Preparatory College",
+    "home": "Oakville, ON",
+    "role": "U17 World Cup"
+   },
+   "Malik Idbihi": {
+    "home": "Bonn, Germany",
+    "role": "Training camp"
+   },
+   "Grady Kapuanya": {
+    "pos": "F",
+    "ht": 79,
+    "school": "Fort Erie International Academy",
+    "home": "Montreal, QC",
+    "role": "U17 World Cup"
+   },
+   "Illia Maydan": {
+    "home": "North Vancouver, BC",
+    "role": "Training camp"
+   },
+   "Liam Mitakaro": {
+    "pos": "G",
+    "ht": 74,
+    "school": "Iowa United",
+    "home": "Edmonton, AB",
+    "role": "U17 World Cup"
+   },
+   "Ranko Rascanin": {
+    "home": "Toronto, ON",
+    "role": "Training camp"
+   },
+   "Kenyon St. Louis": {
+    "pos": "G",
+    "ht": 74,
+    "school": "Canada Elite",
+    "home": "Toronto, ON",
+    "role": "U17 World Cup"
+   },
+   "Malcolm Suleiman": {
+    "home": "Edmonton, AB",
+    "role": "Training camp"
+   },
+   "Kingston Thomas": {
+    "pos": "F",
+    "ht": 78,
+    "school": "La Lumiere School",
+    "home": "Haslett, MI",
+    "role": "U17 World Cup"
+   },
+   "Zane Zilliax": {
+    "home": "Seattle, WA",
+    "role": "Training camp"
+   }
+  }
  }
 }

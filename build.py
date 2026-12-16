@@ -413,7 +413,9 @@ def main():
     groups = {}
     for g, v in plist.load_json("groups.json", {}).items():
         ids = [min(where[plist.key(nm)], key=lambda i: bool(pool[i].get("us")) and g == "Senior pool") for nm in v["players"] if plist.key(nm) in where]
-        groups[g] = {"note": v["note"], "ids": ids, "missing": [nm for nm in v["players"] if plist.key(nm) not in where]}
+        groups[g] = {"note": v["note"], "ids": ids, "link": v.get("link", ""),
+                     "missing": [nm for nm in v["players"] if plist.key(nm) not in where and nm not in v.get("prospects", {})],
+                     "prospects": [{"name": nm, **x} for nm, x in v.get("prospects", {}).items() if plist.key(nm) not in where]}
     payload = {"built": TODAY.isoformat(), "data_through": newest, "site": "canadians", "current": cur, "in_season": in_season,
                "club_season": feeds.SEASON, "leagues": leagues, "groups": groups, "metrics": [[k, lab] for k, lab, _ in enrich.METRICS], "stale": feeds.STALE, "players": out}
     svg = base64.b64encode((ROOT / "data" / "brand" / "cb-logo.svg").read_bytes()).decode()
