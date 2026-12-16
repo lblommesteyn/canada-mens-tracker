@@ -1,6 +1,6 @@
 {
  "Senior pool": {
-  "note": "Everyone Canada Basketball publicly named for the 2026 World Cup qualifiers: June athlete pool, Window 4 and Window 5 rosters",
+  "note": "Put together from Canada Basketball's public 2026 announcements, not an official list. Tags show where each player was named",
   "players": [
    "Nickeil Alexander-Walker",
    "RJ Barrett",
@@ -37,6 +37,108 @@
    "Kadre Gray",
    "Jahvon Henry-Blair",
    "Stefan Smith"
+  ],
+  "tags": [
+   {
+    "tag": "June pool",
+    "short": "June",
+    "what": "Summer athlete pool, June 1",
+    "link": "https://www.basketball.ca/news/canada-basketball-announces-senior-mens-national-team-athlete-pool-and-coaching-staff-ahead-of-fiba-mens-basketball-world-cup-2027-americas-qualifiers",
+    "players": [
+     "Nickeil Alexander-Walker",
+     "RJ Barrett",
+     "Charles Bediako",
+     "Aaron Best",
+     "Khem Birch",
+     "Dillon Brooks",
+     "Marcus Carr",
+     "Nate Darling",
+     "Luguentz Dort",
+     "Shai Gilgeous-Alexander",
+     "Kyshawn George",
+     "Kur Jongkuch",
+     "Mfiondu Kabengele",
+     "Thomas Kennedy",
+     "Bennedict Mathurin",
+     "Leonard Miller",
+     "Andrew Nembhard",
+     "Ryan Nembhard",
+     "Kelly Olynyk",
+     "Will Riley",
+     "Kassius Robertson",
+     "Jackson Rowe",
+     "Kyle Wiltjer"
+    ]
+   },
+   {
+    "tag": "Window 3 camp",
+    "short": "W3",
+    "what": "Training camp roster, June 29",
+    "link": "https://www.basketball.ca/news/canada-basketball-announces-senior-mens-national-team-training-camp-roster-ahead-of-hamilton-qualifiers",
+    "players": [
+     "Nickeil Alexander-Walker",
+     "Aaron Best",
+     "Charles Bediako",
+     "Khem Birch",
+     "Dillon Brooks",
+     "Marcus Carr",
+     "Shai Gilgeous-Alexander",
+     "Kyshawn George",
+     "Mfiondu Kabengele",
+     "Thomas Kennedy",
+     "Leonard Miller",
+     "Andrew Nembhard",
+     "Ryan Nembhard",
+     "Kassius Robertson",
+     "Jackson Rowe",
+     "Kyle Wiltjer"
+    ]
+   },
+   {
+    "tag": "Window 4",
+    "short": "W4",
+    "what": "Roster, August 25",
+    "link": "https://www.basketball.ca/news/canada-announces-roster-for-window-4-of-fiba-mens-basketball-world-cup-2027-americas-qualifiers",
+    "players": [
+     "Nickeil Alexander-Walker",
+     "Trae Bell-Haynes",
+     "Khem Birch",
+     "Marcus Carr",
+     "Luguentz Dort",
+     "Mfiondu Kabengele",
+     "Kaza Kajami-Keane",
+     "Koby McEwen",
+     "David Muenkat",
+     "Nick Ongenda",
+     "Kelly Olynyk",
+     "Jackson Rowe",
+     "Thomas Scrubb",
+     "Keevan Veinot",
+     "Kyle Wiltjer"
+    ]
+   },
+   {
+    "tag": "Window 5",
+    "short": "W5",
+    "what": "Roster, November 24",
+    "link": "https://www.basketball.ca/news/canada-announces-roster-for-window-5-of-fiba-mens-basketball-world-cup-2027-americas-qualifiers",
+    "players": [
+     "Charles Bediako",
+     "Trae Bell-Haynes",
+     "Aaron Best",
+     "Enoch Boakye",
+     "Javonte Brown",
+     "Kadre Gray",
+     "Jahvon Henry-Blair",
+     "Thomas Kennedy",
+     "Koby McEwen",
+     "David Muenkat",
+     "Kelly Olynyk",
+     "Thomas Scrubb",
+     "Stefan Smith",
+     "Keevan Veinot"
+    ]
+   }
   ]
  },
  "U18 (2026)": {

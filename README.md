@@ -14,7 +14,7 @@ mkdir -p data/raw && tar -xzf data/seed.tar.gz      # season so far, so the firs
 
 | File | What it does |
 |---|---|
-| `data/groups.json` | The Watchlist groups (senior pool, age groups). Add or remove names here. `prospects` holds school, position, height (inches) and plans for players not yet in a covered league |
+| `data/groups.json` | The Watchlist groups (senior pool, age groups). Add or remove names here. `tags` on the senior pool says which Canada Basketball announcement named each player; add a new block for each new roster. `prospects` holds school, position, height (inches) and plans for players not yet in a covered league |
 | `data/prep_teams.json` | Which schedule page belongs to each youth player's school. In `groups.json`, `"ok": 1` means the school is confirmed for this season |
 | `data/extra.json` | `[{"name": "..."}]` Canadians to add when their league doesn't list nationality |
 | `data/exclude.json` | Names to leave out: plays for another country, or shares a Canadian's name |
