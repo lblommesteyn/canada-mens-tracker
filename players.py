@@ -192,6 +192,9 @@ def build(season, gl_box, feed_games, d1):
     # U SPORTS: kept apart from everyone else by id ("us"), because names repeat between levels
     homes = load_json("usports_rosters.json", {})
     home_of = {(sch, key(nm)): v for sch, ps in homes.items() for nm, v in ps.items()}
+    for k, v in load_json("careers_usports.json", {}).items():  # the archive's own rosters, for anyone the school page misses
+        if v.get("home"):
+            home_of.setdefault(tuple(k.split("|", 1)), [v["home"], v.get("ht", "")])
 
     def home(team, name):
         """Roster line for a box score name; box scores misspell and shorten names, so look for one clear match on the same team."""

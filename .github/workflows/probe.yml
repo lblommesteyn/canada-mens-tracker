@@ -1,9 +1,0 @@
-name: Probe
-on: workflow_dispatch
-jobs:
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          for u in "https://usportshoops.ca/history/teamseason.php?Season=2026-27&Gender=MBB&Team=McGill" "https://en.usports.ca/sports/mbkb/2026-27/schedule"; do
-            curl -s -A "mens-tracker/0.1" -o /tmp/x -w "%{http_code} %{size_download} $u\n" "$u"; grep -c "Gameid=" /tmp/x || true; sleep 5; done

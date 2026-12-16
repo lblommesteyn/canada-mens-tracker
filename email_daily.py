@@ -58,7 +58,7 @@ def build():
             if w.date().isoformat() == d["built"]:
                 tonight.setdefault((w, lg, me, op, ha), []).append(p["name"])
     if tonight:
-        out.append("<h3 style='margin:18px 0 4px'>Today's games</h3>" + "".join(f"<p style='margin:3px 0;font-size:13px'>{k[0].strftime('%-I:%M %p')} {e(k[1])}: <b>{e(', '.join(v))}</b>, {e(k[2])} {k[4]} {e(k[3])}</p>" for k, v in sorted(tonight.items(), key=lambda x: x[0][0])))
+        out.append("<h3 style='margin:18px 0 4px'>Today's games</h3>" + "".join(f"<p style='margin:3px 0;font-size:13px'>{'Time TBA' if (k[0].astimezone(dt.timezone.utc).hour, k[0].minute) == (16, 59) else k[0].strftime('%-I:%M %p')} {e(k[1])}: <b>{e(', '.join(v))}</b>, {e(k[2])} {k[4]} {e(k[3])}</p>" for k, v in sorted(tonight.items(), key=lambda x: x[0][0])))
     out.append("<p style='font-size:11px;color:#6c6064;margin-top:16px'>★ = in a national team group. Times are Toronto time.</p></div>")
     return f"Canadian men: {len(rows)} games, {nice}", "".join(out)
 

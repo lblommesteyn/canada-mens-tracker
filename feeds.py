@@ -455,57 +455,50 @@ def romania():
 
 
 # ---------------------------------------------------------------- U SPORTS
-USPORTS = "https://en.usports.ca"
+HOOPS = "https://usportshoops.ca"  # Martin Timmerman's archive: one page lists every game, one page per box score.
+# en.usports.ca has the same numbers but refuses GitHub's servers. This is a small volunteer-run site: one page at a time, 3 seconds apart.
 
 
 def usports(start="2026-11-01"):
-    """Regular-season games (preseason is skipped). The site asks for 10 seconds between pages, so one at a time."""
-    page = get(f"{USPORTS}/sports/mbkb/2026-27/schedule").text
-    logos = {htmlmod.unescape(nm): u for u, nm in re.findall(r'<img src="(https://cdn\.prestosports\.com/[^"]+)" alt="([^"]+) team logo"', page)}
-    if logos:
-        (ROOT / "data" / "usports_logos.json").write_text(json.dumps(logos, ensure_ascii=False, indent=0))
-    ids = {}
-    for gid, d in re.findall(r"/sports/mbkb/2026-27/boxscores/((\d{8})_\w+)\.xml", page):
-        day = f"{d[:4]}-{d[4:6]}-{d[6:]}"
-        if start <= day < TODAY.isoformat():
-            ids[gid] = day
-    clean = lambda x: htmlmod.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))).strip()
-
-    stopped = []
+    page = get(f"{HOOPS}/history/seasongames.php?Gender=MBB&Season=2026-27&Sort=DESC").text
+    clean = lambda x: htmlmod.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))).replace("\xa0", " ").strip()
+    cells = lambda row: [clean(x) for x in re.split(r"<t[dh][^>]*>", row, flags=re.I)[1:]]
+    by = {}
+    for row in re.split(r"<tr>", page):
+        m, c = re.search(r"Gameid=(M(\d{4})(\d\d)(\d\d)\w+)", row), cells(row)
+        if m and len(c) >= 7 and c[4].isdigit() and c[6].isdigit():  # date, place, league game, winner, score, opponent, score
+            day = f"{m[2]}-{m[3]}-{m[4]}"
+            if start <= day < TODAY.isoformat():
+                by[m[1]] = (day, {int(c[4]): c[3], int(c[6]): c[5]})
 
     def fetch(gid):
-        if stopped:
-            return None
-        time.sleep(10)
-        r = get(f"{USPORTS}/sports/mbkb/2026-27/boxscores/{gid}.xml")
-        if r.status_code != 200 or "just a moment" in r.text[:3000].lower():  # the site is turning us away: stop, try tomorrow
-            stopped.append(gid)
-            print(f"::warning::U SPORTS: the site declined a page (HTTP {r.status_code}); keeping the games saved so far")
-            return None
-        t = r.text
-        tables = re.findall(r"<table.*?</table>", t, re.S)
-        full = [x for x in tables if 'class="player-name"' in x and "FGM-A" in x][:2]  # the whole game comes before the quarters
-        line = next((x for x in tables if "Final" in x[:600]), None)
-        if len(full) < 2 or not line:
-            return None  # not played, or no stats entered yet
-        scores = [int(clean(re.findall(r"<t[dh].*?</t[dh]>", r, re.S)[-1])) for r in re.findall(r"<tr.*?</tr>", line, re.S)[-2:]]
+        time.sleep(3)
+        t = get(f"{HOOPS}/history/show-game-report.php?Gender=MBB&Season=2026-27&Gameid={gid}").text
+        day, name_of = by[gid]
         teams = []
-        for tb, score in zip(full, scores):
-            ps, starter = [], True
-            for row in re.findall(r"<tr.*?</tr>", tb, re.S):
-                if "group-head" in row:
-                    starter = "STARTERS" in row
-                m = re.search(r'/players/(\w+)"[^>]*class="player-name"[^>]*>(.*?)</a>', row, re.S)
-                c = [clean(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-                if not m or len(c) < 13:
+        for block in re.split(r"(?=<td colspan=26><b>)", t)[1:]:
+            head = re.match(r"<td colspan=26><b>(.*?)\s+(\d+)</b>", block)
+            if not head or int(head[2]) not in name_of:
+                continue
+            team, ps = name_of[int(head[2])], []
+            for row in re.split(r"<tr>", block)[1:]:
+                c = [x for x in cells(row) if x != "|"]
+                # no, player, starter, min, 3pt, %, fg, %, ft, %, off, def, reb, pf, a, to, blk, stl, pts
+                if len(c) < 19 or "-" not in c[4] or not c[1] or c[1].startswith(("team-", "*")) or "Totals" in c[0] + c[1]:
                     continue
-                (fgm, fga), (tpm, tpa), (ftm, fta) = (x.split("-") for x in c[1:4])
-                no = re.search(r'class="uniform">(.*?)<', row)
-                ps.append(player(clean(m[2]), no[1] if no else "", starter, float(n(c[0])), pts=c[12], oreb=c[4], reb=c[6], ast=c[7], stl=c[8], blk=c[9],
-                                 tov=c[10], pf=c[11], fgm=fgm, fga=fga, tpm=tpm, tpa=tpa, ftm=ftm, fta=fta, ref=m[1]))
-            teams.append({"name": clean(re.search(r'class="team-name">(.*?)</span>', tb, re.S)[1]), "logo": None, "score": score, "players": ps})
-        return {"id": gid, "d": ids[gid], "comp": "U SPORTS", "teams": teams[::-1]}  # visitors are listed first
-    return many("usports", list(ids), fetch, workers=1)
+                (tpm, tpa), (fgm, fga), (ftm, fta) = (c[i].split("-") for i in (4, 6, 8))
+                ps.append(player(c[1], c[0], c[2] == "*", float(n(c[3])), pts=c[18], oreb=c[10], reb=c[12], ast=c[14], stl=c[17], blk=c[16], tov=c[15], pf=c[13],
+                                 fgm=fgm, fga=fga, tpm=tpm, tpa=tpa, ftm=ftm, fta=fta, ref=f"{team}|{c[1]}"))
+            teams.append({"name": team, "logo": None, "score": int(head[2]), "players": ps})
+        if len(teams) < 2 or not all(x["players"] for x in teams):
+            return None  # final score only, so far
+        return {"id": gid, "d": day, "comp": "U SPORTS", "teams": teams}
+    codes = json.loads((ROOT / "data" / "usports_codes.json").read_text())
+    games = many("usports_hoops", list(by), fetch, workers=1)
+    for g in games:  # the game number starts with the home team's code
+        if g["teams"][1]["name"] == codes.get(g["id"][9:12]):
+            g["teams"].reverse()
+    return games
 
 
 # ---------------------------------------------------------------- Australia NBL
@@ -557,13 +550,6 @@ LEAGUES = {
 }
 
 
-def usports_file():
-    """The copy update_usports.py pushed from a normal computer (GitHub's servers are refused by the U SPORTS site)."""
-    import gzip
-    f = ROOT / "data" / "usports_games.json.gz"
-    return json.loads(gzip.decompress(f.read_bytes())) if f.exists() else {"asof": "", "games": [], "ahead": []}
-
-
 STALE = {}  # leagues shown from an older pull because today's failed: {league: last game date}
 
 
@@ -577,13 +563,6 @@ def collect(only=None):
         try:
             out[name] = [g for g in fn() if (START if name != "CEBL" else "2026-05-01") <= g["d"] <= TODAY.isoformat()]
         except Exception as e:  # noqa: BLE001
-            mine = usports_file() if name == "U SPORTS" else None
-            if mine and mine["games"]:
-                out[name] = mine["games"]
-                print(f"  {name}: using the copy from {mine['asof']} ({len(out[name])} games)")
-                if (TODAY - dt.date.fromisoformat(mine["asof"])).days > 3:
-                    STALE[name] = mine["asof"]
-                continue
             saved = CACHE / f"last_{name}.json"
             print(f"::warning::{name}: FAILED ({type(e).__name__}: {str(e)[:160]})" + (", using the last good pull" if saved.exists() else ""))
             if saved.exists():

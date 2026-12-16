@@ -80,7 +80,9 @@
     "school": "Tri-City Prep",
     "home": "Kitchener, ON",
     "role": "U18 AmeriCup, gold medal",
-    "next": "Signed with George Washington for 2027-28"
+    "next": "Signed with George Washington",
+    "cls": 2027,
+    "yob": 2008
    },
    "Maxime Meyer": {
     "pos": "C",
@@ -93,8 +95,13 @@
     "role": "Training camp"
    },
    "Deng Ngor": {
-    "home": "Grande Prairie, AB",
-    "role": "U18 AmeriCup, gold medal"
+    "home": "Calgary, AB",
+    "role": "U18 AmeriCup, gold medal",
+    "pos": "F",
+    "ht": 80,
+    "school": "Fort Erie International Academy",
+    "cls": 2027,
+    "next": "Committed to Ohio State"
    },
    "Emmanuel Oko-Oboh": {
     "pos": "F",
@@ -104,26 +111,39 @@
    "Godson Okokoh": {
     "pos": "F",
     "ht": 80,
-    "school": "Royal Crown Academic School",
+    "school": "Iowa United Prep",
     "home": "Ottawa, ON",
-    "role": "U18 AmeriCup, gold medal"
+    "role": "U18 AmeriCup, gold medal",
+    "cls": 2027,
+    "yob": 2008
    },
    "Malik Olajuwon": {
     "pos": "G",
     "ht": 77,
     "home": "Houston, TX",
-    "role": "U18 AmeriCup, gold medal"
+    "role": "U18 AmeriCup, gold medal",
+    "school": "IMG Academy (FL)",
+    "cls": 2027,
+    "next": "Committed to SMU"
    },
    "Paul Osaruyi": {
     "pos": "F",
     "ht": 81,
-    "school": "Dream City Christian School",
+    "school": "Bella Vista Prep (AZ)",
     "home": "Scarborough, ON",
-    "role": "Training camp"
+    "role": "Training camp",
+    "cls": 2027,
+    "yob": 2008,
+    "next": "Final four: Kansas, Mississippi State, Pittsburgh, West Virginia"
    },
    "Lyris Robinson": {
     "home": "Houston, TX",
-    "role": "U18 AmeriCup, gold medal, All-Star Five"
+    "role": "U18 AmeriCup, gold medal, All-Star Five",
+    "pos": "G",
+    "ht": 77,
+    "school": "Bella Vista Prep (AZ)",
+    "cls": 2027,
+    "next": "Committed to West Virginia"
    },
    "CJ Roberts": {
     "pos": "G",
@@ -141,33 +161,49 @@
     "pos": "G",
     "school": "Montverde Academy",
     "home": "Mississauga, ON",
-    "role": "U18 AmeriCup, gold medal, tournament MVP"
+    "role": "U18 AmeriCup, gold medal, tournament MVP",
+    "ht": 68,
+    "cls": 2027,
+    "yob": 2008,
+    "next": "Committed to Seton Hall"
    },
    "Amari Upshaw": {
     "pos": "G",
     "ht": 76,
     "school": "Citadel High",
     "home": "Halifax, NS",
-    "role": "Training camp"
+    "role": "Training camp",
+    "cls": 2027,
+    "yob": 2008
    },
    "Mateo Vigneault": {
     "pos": "G",
     "ht": 73,
     "school": "Élan Chalon (France)",
     "home": "Chalon-sur-Saône, France",
-    "role": "U18 AmeriCup, gold medal"
+    "role": "U18 AmeriCup, gold medal",
+    "yob": 2008
    },
    "Kymani Walters": {
     "home": "Toronto, ON",
-    "role": "U18 AmeriCup, gold medal"
+    "role": "U18 AmeriCup, gold medal",
+    "pos": "G",
+    "ht": 73,
+    "cls": 2027
    },
    "Nathan Yambayamba": {
     "home": "Edmonton, AB",
-    "role": "U18 AmeriCup, gold medal"
+    "role": "U18 AmeriCup, gold medal",
+    "pos": "F",
+    "ht": 78,
+    "cls": 2027
    },
    "Settimo Yugu": {
     "home": "Winnipeg, MB",
-    "role": "U18 AmeriCup, gold medal"
+    "role": "U18 AmeriCup, gold medal",
+    "pos": "F",
+    "ht": 81,
+    "cls": 2028
    }
   }
  },
@@ -199,56 +235,67 @@
     "ht": 73,
     "school": "King Heights Academy",
     "home": "Vaughan, ON",
-    "role": "U17 World Cup"
+    "role": "U17 World Cup",
+    "yob": 2010
    },
    "Kurtis Baumann": {
     "pos": "F",
     "ht": 82,
     "school": "Orangeville Prep",
     "home": "Zephyr, ON",
-    "role": "U17 World Cup"
+    "role": "U17 World Cup",
+    "yob": 2009
    },
    "Isaiah Clarke": {
     "pos": "F",
     "ht": 78,
     "school": "Triple Balance",
     "home": "Mississauga, ON",
-    "role": "U17 World Cup"
+    "role": "U17 World Cup",
+    "yob": 2009,
+    "cls": 2028
    },
    "Noah D'Acre": {
     "pos": "G",
     "ht": 76,
     "school": "Orangeville Prep",
     "home": "Mississauga, ON",
-    "role": "U17 World Cup"
+    "role": "U17 World Cup",
+    "yob": 2009
    },
    "Tristan Edwards": {
     "pos": "F",
     "ht": 79,
-    "school": "IMG Academy",
+    "school": "IMG Academy (FL)",
     "home": "Scarborough, ON",
-    "role": "U17 World Cup"
+    "role": "U17 World Cup",
+    "yob": 2009
    },
    "Jordan Fisher": {
     "pos": "G",
     "ht": 77,
-    "school": "Dream City Christian School",
+    "school": "Dream City Christian School (AZ)",
     "home": "Oshawa, ON",
-    "role": "U17 World Cup"
+    "role": "U17 World Cup",
+    "yob": 2009,
+    "cls": 2028
    },
    "Jérémy Gohier": {
     "pos": "C",
     "ht": 90,
     "school": "Nobel Elite",
     "home": "Laval, QC",
-    "role": "U17 World Cup"
+    "role": "U17 World Cup",
+    "yob": 2010
    },
    "Isaiah Hamilton": {
     "pos": "F",
     "ht": 78,
-    "school": "Crestwood Preparatory College",
+    "school": "Montverde Academy (FL)",
     "home": "Oakville, ON",
-    "role": "U17 World Cup"
+    "role": "U17 World Cup",
+    "yob": 2009,
+    "cls": 2028
    },
    "Malik Idbihi": {
     "home": "Bonn, Germany",
@@ -259,7 +306,8 @@
     "ht": 79,
     "school": "Fort Erie International Academy",
     "home": "Montreal, QC",
-    "role": "U17 World Cup"
+    "role": "U17 World Cup",
+    "yob": 2009
    },
    "Illia Maydan": {
     "home": "North Vancouver, BC",
@@ -270,7 +318,8 @@
     "ht": 74,
     "school": "Iowa United",
     "home": "Edmonton, AB",
-    "role": "U17 World Cup"
+    "role": "U17 World Cup",
+    "yob": 2009
    },
    "Ranko Rascanin": {
     "home": "Toronto, ON",
@@ -281,7 +330,8 @@
     "ht": 74,
     "school": "Canada Elite",
     "home": "Toronto, ON",
-    "role": "U17 World Cup"
+    "role": "U17 World Cup",
+    "yob": 2009
    },
    "Malcolm Suleiman": {
     "home": "Edmonton, AB",
@@ -290,9 +340,11 @@
    "Kingston Thomas": {
     "pos": "F",
     "ht": 78,
-    "school": "La Lumiere School",
+    "school": "La Lumiere School (IN)",
     "home": "Haslett, MI",
-    "role": "U17 World Cup"
+    "role": "U17 World Cup",
+    "yob": 2009,
+    "cls": 2027
    },
    "Zane Zilliax": {
     "home": "Seattle, WA",

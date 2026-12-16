@@ -386,7 +386,7 @@ def main():
             pl["conf"] = CONFS.get(str(int(tid.iloc[0])), "") if len(tid) else ""
         k = p.get("us") or plist.key(p["name"])
         if p.get("us"):
-            pl["id"] = p["us"]
+            pl["id"] = hashlib.sha1(p["us"].encode()).hexdigest()[:6]
         if k in club:
             merge_overseas(pl, *club[k])
         for f in ("jersey", "pos"):

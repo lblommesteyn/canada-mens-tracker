@@ -98,21 +98,19 @@ def nbl():
 
 
 def usports():
-    t = F.get(f"{F.USPORTS}/sports/mbkb/2026-27/schedule").text
-    seen = set()
-    for label, d in re.findall(r'aria-label="([^"]*Basketball event[^"]*)"[^>]*href="[^"]*boxscores/(\d{8})_', t):
-        m = re.search(r"event: \w+ \d+ ([\d:]+ [AP]M): (.+?) (?:at|vs\.?) (.+?):", label.replace("&#39;", "'").replace("&#x27;", "'"))
-        if not m:
+    """The archive lists the day but not the time: 16:59 UTC marks "time not published" for the page."""
+    t = F.get(f"{F.HOOPS}/mbb2026/gamesupcoming.php").text
+    day = None
+    for row in re.split(r"<tr>", t):
+        c = [F.htmlmod.unescape(re.sub(r"<[^>]+>", " ", x)).replace("\xa0", " ").strip() for x in re.split(r"<t[dh][^>]*>", row)[1:]]
+        if len(c) < 5:
             continue
-        when, away, home = m.groups()
-        if (d, home, away) in seen:
-            continue
-        seen.add((d, home, away))
-        try:
-            tm = dt.datetime.strptime(f"{d} {when.strip()}", "%Y%m%d %I:%M %p")
-        except ValueError:
-            continue
-        yield tm.replace(tzinfo=ZoneInfo("America/Toronto")), home.replace("&#39;", "'"), away.replace("&#39;", "'"), "U SPORTS"
+        m = re.match(r"\w{3} (\w{3}) (\d{1,2})$", c[0])
+        if m:
+            mon = dt.datetime.strptime(m[1], "%b").month
+            day = dt.datetime(2026 if mon >= 8 else 2027, mon, int(m[2]), 16, 59, tzinfo=dt.timezone.utc)
+        if day and c[3] and c[4]:
+            yield day, c[3], c[4], "U SPORTS"
 
 
 JOBS = {"NCAA": lambda: espn("NCAA"), "NBA": lambda: espn("NBA"), "G League": lambda: espn("G League"), "EuroLeague": lambda: euroleague("E", "EuroLeague"),
@@ -127,8 +125,6 @@ def collect():
         try:
             gs = [{"t": t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "lg": lg, "home": h, "away": a} for t, h, a, lg in fn() if NOW < t < END]
         except Exception as e:  # noqa: BLE001 - a missing schedule never stops the build
-            if name == "U SPORTS":
-                out += [g for g in F.usports_file()["ahead"] if NOW.strftime("%Y-%m-%dT%H:%MZ") < g["t"] < END.strftime("%Y-%m-%dT%H:%MZ")]
             print(f"  schedule {name}: FAILED ({type(e).__name__}: {str(e)[:120]})")
             continue
         out += gs
