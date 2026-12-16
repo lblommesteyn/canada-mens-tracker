@@ -361,11 +361,9 @@ def rate_players(out, totals):
                      round(float(1.28 * (S["var"][0] + S["var"][1] / w + (cur["min"] * cur.v).sum() / w) ** .5), 1)]
         R, M = strength.blend(cur, old)
         pl["rt"] = round(max(0., float(S["role"][0] + S["role"][1] * R + S["role"][2] * M)), 1)
-    for L in S["leagues"].values():  # what a 15 there is worth
-        L["w"] = [round(strength.worth(15, {**L, "d": L[k]}, S), 1) for k in ("d", "lo", "hi")]
     nba = enrich.regulars(totals[totals.skey == f"NBA-{SEASON}"])
     avg = S["role"][0] + S["role"][1] * S["leagues"]["NBA"]["mean"] + S["role"][2] * float((nba["min"] / nba.gp).mean())
-    return {"avg": round(avg, 1), "leagues": S["leagues"], "test": S["test"], "made": S["made"], "sd": S["role_sd"], "growth": S["growth"]}
+    return {"avg": round(avg, 1), "leagues": S["leagues"], "pergame": S["pergame"], "test": S["test"], "made": S["made"], "sd": S["role_sd"], "growth": S["growth"]}
 
 
 def team_games(box, feed_games):
