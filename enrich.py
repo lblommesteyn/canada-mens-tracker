@@ -222,12 +222,33 @@ METRICS = [("pts", "Points", 1), ("ts", "True shooting", 1), ("tp", "3-point %",
            ("tov", "Turnovers (fewer is better)", 0), ("oreb", "Offensive rebounds", 1), ("dreb", "Defensive rebounds", 1), ("stl", "Steals", 1), ("blk", "Blocks", 1)]
 
 
+def regulars(t):
+    """10+ minutes a game and at least a quarter of the league's most games."""
+    return t[(t["min"] / t.gp >= 10) & (t.gp >= max(3, t.gp.max() / 4))].copy()
+
+
+def league_ranges(lines):
+    """{season key: {"n", "game": {stat: [1st percentile, median, 99th]}, "36": {...}}} over the league's regulars: the axes on the Compare page."""
+    out = {}
+    for skey, t in lines.groupby("skey"):
+        t = regulars(t)
+        if len(t) < 40:
+            continue
+        shoot = {"fg": (100 * t.fgm / t.fga).where(t.fga >= 3 * t.gp), "tp": (100 * t.tpm / t.tpa).where(t.tpa >= 1.5 * t.gp), "ft": (100 * t.ftm / t.fta).where(t.fta >= t.gp),
+                 "ts": (50 * t.pts / (t.fga + 0.44 * t.fta)).where(t.fga >= 3 * t.gp), "gp": t.gp, "mpg": t["min"] / t.gp}
+        out[skey] = {"n": len(t)}
+        for rate, by in (("game", 1 / t.gp), ("36", 36 / t["min"])):
+            v = {k: t[c] * by for k, c in (("ppg", "pts"), ("rpg", "reb"), ("apg", "ast"), ("spg", "stl"), ("bpg", "blk"), ("tpg", "tov"), ("tpa", "tpa"))} | shoot
+            out[skey][rate] = {k: [round(float(x), 1) for x in s.quantile([.01, .5, .99])] for k, s in v.items() if s.notna().sum() >= 20}
+    return out
+
+
 def league_percentiles(lines):
     """lines: frame with id, skey, gp and season totals for EVERY player in each league season.
     Counting stats are per 36 minutes. Peers: 10+ minutes a game and at least a quarter of the league's most games."""
     out = {}
     for skey, t in lines.groupby("skey"):
-        t = t[(t["min"] / t.gp >= 10) & (t.gp >= max(3, t.gp.max() / 4))].copy()
+        t = regulars(t)
         if len(t) < 40:
             continue
         per = 36 / t["min"]

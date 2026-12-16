@@ -140,7 +140,7 @@ dialog .chip .ct { color: var(--muted); opacity: 1; }
 /* court */
 .court line, .court path, .court rect, .court circle.ln { fill: none; stroke: var(--court); stroke-width: .22; }
 .hex { stroke: var(--surface); stroke-width: .18; }
-.hex:hover { stroke: var(--ink); stroke-width: .3; }
+.hexhit { fill: transparent; stroke: none; } #tip { white-space: pre-line; } .hex:has(+ .hexhit:hover) { stroke: var(--ink); stroke-width: .3; }
 
 /* ring view: one player at a time on a rotating ring (toggle Grid / Ring) */
 .view { margin-left: 4px; }
@@ -460,9 +460,9 @@ tr.past td { color: var(--muted); }
 
 /* player search box */
 .pk-w { position: relative; } .pk-w input { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid #cbbfc1; border-radius: 10px; padding: 9px 12px; }
-.pk { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 4px); min-width: 260px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(40,10,16,.18); padding: 5px; text-align: left; } .pk > p { margin: 0; padding: 10px; color: var(--muted); }
+.pkr { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 4px); min-width: 260px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(40,10,16,.18); padding: 5px; text-align: left; } .pkr > p { margin: 0; padding: 10px; color: var(--muted); }
 .pk-o { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; cursor: pointer; } .pk-o[aria-selected="true"], .pk-o:hover { background: #fbe9ec; } .pk-o b, .pk-o small { display: block; } .pk-o b { font-weight: 600; font-size: 14px; } .pk-o small { color: var(--muted); font-size: 12px; }
-@media (min-width: 721px) { .bn-r .pk { left: auto; width: 300px; } }
+@media (min-width: 721px) { .bn-r .pkr { left: auto; width: 300px; } }
 /* compare */
 .mk { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #d80621; margin-right: 7px; flex: none; } .mk.m1 { background: #1f4e9c; border-radius: 2px; } .mk.m2 { background: #a86400; border-radius: 1px; transform: rotate(45deg) scale(.86); }
 .t0, .cp.c0 { --c: #d80621; } .t1, .cp.c1 { --c: #1f4e9c; } .t2, .cp.c2 { --c: #a86400; }
@@ -473,6 +473,8 @@ tr.past td { color: var(--muted); }
 .cp-sets h3 { font: 700 20px var(--display); margin: 26px 0 10px; } .cp-sets > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .cp-sets button { display: flex; align-items: center; gap: 14px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; color: inherit; cursor: pointer; } .cp-sets button:hover { border-color: var(--red); } .cp-sets b, .cp-sets small { display: block; } .cp-sets small { color: var(--muted); font-size: 12.5px; } .cp-f { display: flex; } .cp-f .lg-av + .lg-av { margin-left: -9px; } .cp-f .lg-av { box-shadow: 0 0 0 2px #fff; } .cp-sets .lg-av b { display: inline; }
 .cq-k { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 13px; color: var(--muted); margin-bottom: 10px; } .cq-k b { color: var(--ink); } .cq-r { display: grid; grid-template-columns: 200px minmax(0, 1fr) 130px; gap: 18px; align-items: center; padding: 4px 0; border-top: 1px solid #f3ebec; font-size: 13.5px; }
 .cq-t { position: relative; height: 34px; margin: 0 8px; background: linear-gradient(90deg, transparent calc(50% - .5px), #cfc3c5 0, #cfc3c5 calc(50% + .5px), transparent 0), linear-gradient(#efe6e7, #efe6e7) 0 50% / 100% 2px no-repeat; } .cq-t .mk { position: absolute; margin: -7px 0 0 -7px; width: 14px; height: 14px; box-shadow: 0 0 0 2px #fff; }
+.cq-t.raw { background: linear-gradient(#efe6e7, #efe6e7) 0 50% / 100% 2px no-repeat; } .cq-t u { position: absolute; top: 20%; height: 60%; width: 9px; margin-left: -4.5px; background: linear-gradient(90deg, transparent 3px, #8b7d80 0, #8b7d80 6px, transparent 0); } .typ { display: inline-block; width: 3px; height: 13px; background: #8b7d80; margin-right: 8px; vertical-align: -2px; }
+.cq-t s { position: absolute; bottom: -3px; left: 0; text-decoration: none; font-size: 10.5px; line-height: 1; color: var(--muted); } .cq-t s:last-child { left: auto; right: 0; } .cq h4 { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 20px 0 6px; } .cq-v b:not(.best) { font-weight: 500; } .cq-t.raw ~ .cq-v b.best { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .cq-v { display: flex; } .cq-v b { flex: 1; text-align: right; color: var(--c); font-size: 14px; } .cq-a { border: 0; } .cq-a div { display: flex; justify-content: space-between; } .cq-a i { font-style: normal; font-size: 11.5px; color: var(--muted); }
 table.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; } .cmp th, .cmp td { padding: 7px 14px 7px 0; text-align: left; font-weight: 400; } .cmp thead th { font: 700 18px/1.15 var(--display); padding-bottom: 6px; overflow-wrap: anywhere; } .cmp tr > :first-child { width: 200px; } .cmp tbody th { font: 400 13.5px var(--body); letter-spacing: 0; text-transform: none; color: var(--ink); } .cmp thead th { color: var(--ink); letter-spacing: 0; text-transform: none; } .cmp tbody tr:not(.cut) { border-top: 1px solid #f3ebec; } .cmp .cut th { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 18px; }
 .cmp td b { display: inline-block; width: 46px; font-weight: 500; } .cmp td.best b { font-weight: 800; } .cb { display: inline-block; width: calc(100% - 54px); height: 7px; vertical-align: 1px; } .cb i { display: block; height: 100%; border-radius: 0 4px 4px 0; opacity: .38; background: #d80621; } .cb .b1 { background: #1f4e9c; } .cb .b2 { background: #a86400; } .cmp td.best .cb i { opacity: 1; }
@@ -571,7 +573,7 @@ function avgFG(x, y, L) {
   if (d < 4) return L.avg[0];
   return Math.abs(x - 25) <= 8 && y <= 13.75 ? L.avg[1] : L.avg[2];
 }
-function courtSVG(shots, { r = 1.5, maxY = 30, interactive = false, line = "fiba" } = {}) {
+function courtSVG(shots, { r = 1.5, maxY = 30, line = "fiba" } = {}) {
   const L = LINES[line];
   const top = -5.25, W = 50, H = maxY - top;
   const bins = new Map(), w = Math.sqrt(3) * r, h = 1.5 * r;
@@ -594,7 +596,7 @@ function courtSVG(shots, { r = 1.5, maxY = 30, interactive = false, line = "fiba
   let hexes = "";
   for (const b of [...bins.values()].sort((a, c) => a.n - c.n)) {
     const s = r * (0.35 + 0.65 * Math.sqrt(b.n / max)), pct = 100 * b.m / b.n, avg = b.e / b.n;
-    hexes += `<path class="hex" d="${hexPath(b.cx, b.cy, s)}" style="fill:var(${fgVar(pct - avg)})"${interactive ? ` data-tip="${b.n} FGA · ${b.m} made · ${pct.toFixed(0)}% (average here ${avg.toFixed(0)}%)"` : ""}/>`;
+    hexes += `<path class="hex" d="${hexPath(b.cx, b.cy, s)}" style="fill:var(${fgVar(pct - avg)})"/><path class="hexhit" d="${hexPath(b.cx, b.cy, r)}" data-tip="${b.m} of ${b.n} made, ${pct.toFixed(0)}%\nAverage from here: ${avg.toFixed(0)}%\nAbout ${Math.round(Math.hypot(b.cx - 25, b.cy))} ft out"/>`;
   }
   const yb = top, ftY = 19 + top, cornerY = Math.sqrt(L.r ** 2 - L.c ** 2);
   const court = `<g class="court">
@@ -896,7 +898,7 @@ function openPlayer(p, skey) {
       <div class="two">
         <section>
           <h3>Shot chart · ${s.label} ${s.league}</h3>
-          ${shots.length ? courtSVG(shots, { r: 1.25, maxY: 30, interactive: true, line: lineOf(s.key) }) : `<p class="note">No shot locations recorded for this season.</p>`}
+          ${shots.length ? courtSVG(shots, { r: 1.25, maxY: 30, line: lineOf(s.key) }) : `<p class="note">No shot locations recorded for this season.</p>`}
           ${shots.length ? `<div class="legend"><span>${shots.length} FGA charted. Bigger hex = more attempts.</span>
             <span class="sw">FG% vs average&nbsp;${FG_STEPS.map(([a, b, v]) => `<i style="background:var(${v})"></i>`).join("")}</span><span>15+ below → 15+ above</span></div>` : ""}
         </section>
@@ -935,18 +937,21 @@ $("#dlg").addEventListener("click", e => {
 /* ---- tooltip ---- */
 const tip = $("#tip");
 function hideTip() { tip.hidden = true; document.querySelectorAll(".bar.on").forEach(b => b.classList.remove("on")); }
-document.addEventListener("pointermove", e => {
+const showTip = e => {
   const t = e.target.closest?.("[data-tip]");
   document.querySelectorAll(".bar.on").forEach(b => b.classList.remove("on"));
   if (!t) { tip.hidden = true; return; }
   if (t.dataset.bar) t.previousElementSibling?.classList.add("on");
+  const host = t.closest("dialog") || document.body; if (tip.parentNode !== host) host.append(tip);  // an open profile covers everything outside it
   tip.textContent = t.dataset.tip; tip.hidden = false;
   const r = tip.getBoundingClientRect();
   let x = e.clientX + 14, y = e.clientY + 14;
   if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
   if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
   tip.style.left = x + "px"; tip.style.top = y + "px";
-});
+};
+["pointermove", "pointerdown"].forEach(n => document.addEventListener(n, showTip));
+addEventListener("scroll", hideTip, { passive: true, capture: true });
 
 /* ---- wiring ---- */
 $("#meta").innerHTML = `Games through ${dfmtY(DATA.data_through)}<br>Built ${dfmtY(DATA.built)}${Object.keys(DATA.stale || {}).length ? `<br>Not updated today: ${Object.entries(DATA.stale).map(([k, d]) => `${k} (to ${d ? dfmt(d) : "–"})`).join(", ")}` : ""}`;
@@ -1324,7 +1329,7 @@ function findPlayers(q, ok) {
     .sort((a, b) => a.s - b.s || a.p.name.localeCompare(b.p.name)).slice(0, 8).map(x => x.p);
 }
 function picker(inp, ok, pick) {
-  const box = document.createElement("div"), id = inp.id + "-list"; box.className = "pk"; box.id = id; box.setAttribute("role", "listbox"); box.hidden = true; inp.after(box);
+  const box = document.createElement("div"), id = inp.id + "-list"; box.className = "pkr"; box.id = id; box.setAttribute("role", "listbox"); box.hidden = true; inp.after(box);
   Object.entries({ role: "combobox", "aria-controls": id, "aria-expanded": "false", "aria-autocomplete": "list", autocomplete: "off" }).forEach(([k, v]) => inp.setAttribute(k, v));
   let list = [], at = 0;
   const draw = () => { const on = !!inp.value.trim(); list = on ? findPlayers(inp.value, ok) : []; at = Math.min(at, Math.max(0, list.length - 1)); box.hidden = !on; inp.setAttribute("aria-expanded", on);
@@ -1369,20 +1374,33 @@ function renderCompare() {
   const start = on.length ? "" : `<div class="cp-sets"><h3>Or start with</h3><div>${cmpSets().map(([t, l]) => `<button data-cmpset="${l.map(p => p.slug).join(",")}"><span class="cp-f">${l.map(p => avatar(p, "sm")).join("")}</span><span><b>${t}</b><small>${l.map(p => esc(last(p))).join(", ")}</small></span></button>`).join("")}</div></div>`;
   let body = "";
   if (on.length) {
-    const pc = on.map(cmpPct), leagues = new Set(on.map(p => S(p).league)), k36 = cmpPer === "36";
+    const keys = p => [S(p).key, ...(S(p).parts || [])], common = keys(on[0]).filter(k => on.every(p => keys(p).includes(k)));
+    const R = DATA.ranges || {}, one = new Set(on.map(p => S(p).league)).size === 1;
+    const shared = on.length === 1 ? (R[S(on[0]).key] ? S(on[0]).key : "") : common.find(k => R[k] && on.every(p => p.seasons.some(s => s.key === k))) || (one ? S(on[0]).key : "");
+    const T = p => (shared && p.seasons.find(s => s.key === shared)) || S(p), rng = R[shared];
+    const pc = on.map(p => rng ? (T(p).pct ? T(p) : null) : cmpPct(p)), leagues = new Set(on.map(p => S(p).league)), k36 = cmpPer === "36";
     const mets = DATA.metrics.filter(([k]) => pc.some(c => c && c.pct.m[k]));
     const strip = mets.length ? section("Against his own league", "Percentile, 0 to 100 · per 36 minutes", `<div class="cq"><div class="cq-k">${on.map((p, i) => `<span>${mk(i)}<b>${esc(last(p))}</b> ${pc[i] ? `vs ${pc[i].pct.n} regulars, ${esc(pc[i].league)}` : "not enough minutes yet"}</span>`).join("")}</div>
-      ${mets.map(([k, t]) => `<div class="cq-r"><span>${t}</span><div class="cq-t" role="img" aria-label="${esc(on.map((p, i) => `${p.name}: ${pc[i] && pc[i].pct.m[k] ? pc[i].pct.m[k][1] : "no data"}`).join(", "))}">${on.map((p, i) => pc[i] && pc[i].pct.m[k] ? `<i class="mk m${i}" style="left:${pc[i].pct.m[k][1]}%;top:${50 + (i - (on.length - 1) / 2) * 24}%"></i>` : "").join("")}</div><div class="cq-v num">${on.map((p, i) => `<b class="t${i}">${pc[i] && pc[i].pct.m[k] ? pc[i].pct.m[k][1] : "–"}</b>`).join("")}</div></div>`).join("")}
+      ${mets.map(([k, t]) => `<div class="cq-r"><span>${t}</span><div class="cq-t" role="img" aria-label="${esc(on.map((p, i) => `${p.name}: ${pc[i] && pc[i].pct.m[k] ? pc[i].pct.m[k][1] : "no data"}`).join(", "))}">${on.map((p, i) => pc[i] && pc[i].pct.m[k] ? `<i class="mk m${i}" style="left:${pc[i].pct.m[k][1]}%;top:${50 + (i - (on.length - 1) / 2) * 24}%" data-tip="${esc(p.name)}: ${pc[i].pct.m[k][1]} out of 100\n${esc(pc[i].league)}"></i>` : "").join("")}</div><div class="cq-v num">${on.map((p, i) => `<b class="t${i}">${pc[i] && pc[i].pct.m[k] ? pc[i].pct.m[k][1] : "–"}</b>`).join("")}</div></div>`).join("")}
       <div class="cq-r cq-a"><span></span><div><i>Lowest</i><i>Middle of the league</i><i>Highest</i></div><div></div></div></div>
-      ${leagues.size > 1 ? `<p class="note lg-foot">These leagues are not equally strong. This shows where each player stands in his own league, not who is better.</p>` : ""}`) : "";
-    const per = k => p => S(p)[k] == null ? null : k36 ? (S(p).mpg ? S(p)[k] * 36 / S(p).mpg : null) : S(p)[k];
-    const groups = [["Playing time", [["Games", p => S(p).gp, 0, 0], ["Minutes", p => S(p).mpg, 1, 0]]],
-      [k36 ? "Per 36 minutes" : "Per game", [["Points", "ppg"], ["Rebounds", "rpg"], ["Assists", "apg"], ["Steals", "spg"], ["Blocks", "bpg"], ["Turnovers", "tpg", -1], ["3-pt attempts", "tpa", 0]].map(([t, k, hi = 1]) => [t, per(k), 1, hi])],
-      ["Shooting", [["FG%", "fg"], ["3P%", "tp"], ["FT%", "ft"], ["True shooting", "ts"]].map(([t, k]) => [t, p => S(p)[k], 1, 1])]];
+      ${!rng && leagues.size > 1 ? `<p class="note lg-foot">These leagues are not equally strong. This shows where each player stands in his own league, not who is better.</p>` : ""}`) : "";
+    const per = k => p => T(p)[k] == null ? null : k36 ? (T(p).mpg ? T(p)[k] * 36 / T(p).mpg : null) : T(p)[k];
+    const groups = [["Playing time", [["Games", p => T(p).gp, 0, 0, "gp"], ["Minutes", p => T(p).mpg, 1, 0, "mpg"]]],
+      [k36 ? "Per 36 minutes" : "Per game", [["Points", "ppg"], ["Rebounds", "rpg"], ["Assists", "apg"], ["Steals", "spg"], ["Blocks", "bpg"], ["Turnovers", "tpg", -1], ["3-pt attempts", "tpa", 0]].map(([t, k, hi = 1]) => [t, per(k), 1, hi, k])],
+      ["Shooting", [["FG%", "fg"], ["3P%", "tp"], ["FT%", "ft"], ["True shooting", "ts"]].map(([t, k]) => [t, p => T(p)[k], 1, 1, k])]];
     const cell = (v, d, hi, all, i) => { const n = all.filter(x => x != null), top = Math.max(...n, 0), best = hi && n.length > 1 && v != null && v === (hi > 0 ? Math.max(...n) : Math.min(...n)) && new Set(n).size > 1;
       return `<td class="${best ? "best" : ""}"><b class="num">${v == null ? "–" : fmt(v, d)}</b>${on.length > 1 ? `<span class="cb"><i class="b${i}" style="width:${v != null && top ? 100 * v / top : 0}%"></i></span>` : ""}</td>`; };
+    // same league: one line per stat with everyone on it. Different leagues: a column each
+    const line = ([t, f, d, hi, k]) => { const v = on.map(f).map(x => x == null ? null : +x.toFixed(d)), n = v.filter(x => x != null); if (!n.length) return "";
+      const g = rng && rng[cmpPer][k], lo = k === "gp" || !g ? 0 : Math.min(g[0], ...n), top = Math.max(g ? g[2] : 0, ...n) || 1, at = x => 100 * (x - lo) / (top - lo || 1);
+      const best = hi && n.length > 1 && new Set(n).size > 1 ? (hi > 0 ? Math.max(...n) : Math.min(...n)) : null;
+      return `<div class="cq-r"><span>${t}</span><div class="cq-t raw" role="img" aria-label="${esc(on.map((p, i) => `${p.name}: ${fmt(v[i], d)}`).join(", "))}">${g ? `<u style="left:${at(g[1])}%" data-tip="Typical in this league: ${fmt(g[1], d)}"></u>` : ""}${v.map((x, i) => x == null ? "" : `<i class="mk m${i}" style="left:${at(x)}%;top:${50 + (i - (on.length - 1) / 2) * 24}%" data-tip="${esc(on[i].name)}: ${fmt(x, d)}${g ? `\nTypical in this league: ${fmt(g[1], d)}` : ""}"></i>`).join("")}<s>${fmt(lo, d)}</s><s>${fmt(top, d)}</s></div><div class="cq-v num">${v.map((x, i) => `<b class="t${i}${x != null && x === best ? " best" : ""}">${x == null ? "–" : fmt(x, d)}</b>`).join("")}</div></div>`; };
+    const lgName = rng ? T(on[0]).league : "";
     const table = `<div class="lg-sec"><h3>By the numbers</h3><div class="lg-sub" role="group" aria-label="Rate">${[["game", "Per game"], ["36", "Per 36 min"]].map(([k, t]) => `<button class="chip" data-cmpper="${k}" aria-pressed="${k === cmpPer}">${t}</button>`).join("")}</div></div>
-      <table class="cmp"><thead><tr><th></th>${on.map((p, i) => `<th>${mk(i)}${esc(last(p))}</th>`).join("")}</tr></thead>${groups.map(([g, rows]) => `<tbody><tr class="cut"><th colspan="${on.length + 1}" scope="rowgroup">${g}</th></tr>${rows.map(([t, f, d, hi]) => { const v = on.map(f).map(x => x == null ? null : +x.toFixed(d)); return `<tr><th scope="row">${t}</th>${v.map((x, i) => cell(x, d, hi, v, i)).join("")}</tr>`; }).join("")}</tbody>`).join("")}</table>`;
+      ${shared ? `<div class="cq"><div class="cq-k">${on.map((p, i) => `<span>${mk(i)}<b>${esc(last(p))}</b></span>`).join("")}${rng ? `<span><u class="typ"></u>Typical ${esc(lgName)} player</span>` : ""}</div>
+      ${groups.map(([g, rows]) => `<h4>${g}</h4>${rows.map(line).join("")}`).join("")}</div>
+      ${rng ? `<p class="note lg-foot">${on.some(p => S(p).key !== shared) ? `${esc(lgName)} games only, since that is the league they share. ` : ""}Each line runs from the low end to the high end of the ${rng.n} ${esc(lgName)} regulars.</p>` : ""}` : `
+      <table class="cmp"><thead><tr><th></th>${on.map((p, i) => `<th>${mk(i)}${esc(last(p))}</th>`).join("")}</tr></thead>${groups.map(([g, rows]) => `<tbody><tr class="cut"><th colspan="${on.length + 1}" scope="rowgroup">${g}</th></tr>${rows.map(([t, f, d, hi]) => { const v = on.map(f).map(x => x == null ? null : +x.toFixed(d)); return `<tr><th scope="row">${t}</th>${v.map((x, i) => cell(x, d, hi, v, i)).join("")}</tr>`; }).join("")}</tbody>`).join("")}</table>`}`;
     const cols = f => `<div class="cp-g n${on.length}">${on.map((p, i) => `<section><h4>${mk(i)}${esc(p.name)}</h4>${f(p)}</section>`).join("")}</div>`;
     const bars = section("Last 10 games", "Points in each game, oldest to newest · same scale", cols(p => { const most = Math.max(...on.flatMap(x => gamesFor(x, S(x)).slice(0, 10).map(y => y.pts))); const g = gamesFor(p, S(p)).slice(0, 10); return g.length ? `<div class="bars">${barsSVG(g, S(p).ppg, most)}</div>` : `<p class="note">No games yet.</p>`; }));
     const shotsOf = p => p.shots[S(p).key] || [];

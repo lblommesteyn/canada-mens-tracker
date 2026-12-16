@@ -310,6 +310,7 @@ def season_totals(box, feed_games):
     """One line per player per league season, for EVERYONE in the league, as the base for percentiles."""
     b = box.assign(id=box.athlete_id.astype(int).map(lambda i: f"e{i}"))
     cols = {"minutes": "min", "points": "pts", "rebounds": "reb", "offensive_rebounds": "oreb", "assists": "ast", "steals": "stl", "blocks": "blk", "turnovers": "tov",
+            "field_goals_made": "fgm", "free_throws_made": "ftm",
             "field_goals_attempted": "fga", "three_point_field_goals_made": "tpm", "three_point_field_goals_attempted": "tpa", "free_throws_attempted": "fta"}
     t = b.groupby(["id", "skey"])[list(cols)].sum().rename(columns=cols).astype(float)
     t["gp"] = b.groupby(["id", "skey"]).size()
@@ -369,7 +370,8 @@ def main():
     pool = plist.build(SEASON, gl[0], feed_games, d1)
     rost = {(lg, y): plist.rosters(lg, y) for lg in plist.TAGS for y in (SEASON, SEASON - 1, SEASON - 2)}
     enrich.run(pool, SEASON, rost)
-    pct = enrich.league_percentiles(season_totals(box, feed_games))
+    totals = season_totals(box, feed_games)
+    pct = enrich.league_percentiles(totals)
     teams = team_games(box, feed_games)
     print("schedules...")
     games_ahead, sched = upcoming.collect(), {}
@@ -420,7 +422,8 @@ def main():
                      "prospects": [{"name": nm, **x} for nm, x in v.get("prospects", {}).items() if plist.key(nm) not in where]}
     print("prep teams...")
     payload = {"prep": prep.collect(), "built": TODAY.isoformat(), "data_through": newest, "site": "canadians", "current": cur, "in_season": in_season,
-               "club_season": feeds.SEASON, "leagues": leagues, "groups": groups, "metrics": [[k, lab] for k, lab, _ in enrich.METRICS], "stale": feeds.STALE, "players": out}
+               "club_season": feeds.SEASON, "leagues": leagues, "groups": groups, "metrics": [[k, lab] for k, lab, _ in enrich.METRICS], "ranges": enrich.league_ranges(totals),
+               "stale": feeds.STALE, "players": out}
     svg = base64.b64encode((ROOT / "data" / "brand" / "cb-logo.svg").read_bytes()).decode()
     html = (ROOT / "template.html").read_text().replace("/*__DATA__*/null", json.dumps(payload, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")).replace(
         "/*__CB_LOGO__*/", "data:image/svg+xml;base64," + svg)
