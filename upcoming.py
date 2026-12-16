@@ -127,6 +127,8 @@ def collect():
         try:
             gs = [{"t": t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "lg": lg, "home": h, "away": a} for t, h, a, lg in fn() if NOW < t < END]
         except Exception as e:  # noqa: BLE001 - a missing schedule never stops the build
+            if name == "U SPORTS":
+                out += [g for g in F.usports_file()["ahead"] if NOW.strftime("%Y-%m-%dT%H:%MZ") < g["t"] < END.strftime("%Y-%m-%dT%H:%MZ")]
             print(f"  schedule {name}: FAILED ({type(e).__name__}: {str(e)[:120]})")
             continue
         out += gs

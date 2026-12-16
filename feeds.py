@@ -557,6 +557,13 @@ LEAGUES = {
 }
 
 
+def usports_file():
+    """The copy update_usports.py pushed from a normal computer (GitHub's servers are refused by the U SPORTS site)."""
+    import gzip
+    f = ROOT / "data" / "usports_games.json.gz"
+    return json.loads(gzip.decompress(f.read_bytes())) if f.exists() else {"asof": "", "games": [], "ahead": []}
+
+
 STALE = {}  # leagues shown from an older pull because today's failed: {league: last game date}
 
 
@@ -570,6 +577,13 @@ def collect(only=None):
         try:
             out[name] = [g for g in fn() if (START if name != "CEBL" else "2026-05-01") <= g["d"] <= TODAY.isoformat()]
         except Exception as e:  # noqa: BLE001
+            mine = usports_file() if name == "U SPORTS" else None
+            if mine and mine["games"]:
+                out[name] = mine["games"]
+                print(f"  {name}: using the copy from {mine['asof']} ({len(out[name])} games)")
+                if (TODAY - dt.date.fromisoformat(mine["asof"])).days > 3:
+                    STALE[name] = mine["asof"]
+                continue
             saved = CACHE / f"last_{name}.json"
             print(f"::warning::{name}: FAILED ({type(e).__name__}: {str(e)[:160]})" + (", using the last good pull" if saved.exists() else ""))
             if saved.exists():

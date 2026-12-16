@@ -21,6 +21,10 @@ mkdir -p data/raw && tar -xzf data/seed.tar.gz      # season so far, so the firs
 | `data/measurables_by_hand.json` | `{"Name": {"ht": 75, "wt": 195, "dob": "1998-03-27", "src": "FIBA"}}` height in inches |
 | `data/overseas_matches.json` | Written by the build: every overseas and CEBL match and why it was made |
 
+## U SPORTS updates
+
+The U SPORTS site refuses GitHub's servers, so those games are refreshed from a normal computer: `.venv/bin/python update_usports.py`, then commit and push. Do it after each weekend of games. The page says so when the U SPORTS copy is more than 3 days old.
+
 ## Morning email
 
 Off until these repository secrets exist: `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` (a Gmail app password) and `EMAIL_TO` (comma-separated). Every run attaches a preview (`email-preview` under Artifacts).
