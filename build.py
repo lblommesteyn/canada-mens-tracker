@@ -325,30 +325,47 @@ def season_totals(box, feed_games):
 
 
 def rate_players(out, totals):
-    """Adds adj = [his game score per 75 possessions on the NBA's scale, half the width of the 80% range, minutes] from the leagues in his current season.
-    Leagues linked by fewer than 9 players (data/league_strength.json) are not rated."""
+    """Adds to each player, from the leagues in his current season and last season:
+    adj = [game score per 75 possessions on the NBA's scale, half the width of its 80% range]
+    rt  = rating: league-adjusted minutes and production, weighted by how well they predict next season's minutes (strength.py).
+    Leagues linked by fewer than 9 players are not rated."""
     S = json.loads((ROOT / "data" / "league_strength.json").read_text())
+    past = json.loads((ROOT / "data" / "last_season.json").read_text())
     pace, t = strength.pace(totals, "skey"), totals.assign(gs=strength.gmsc(totals)).set_index(["id", "skey"])
-    for pl, keys in out:
+
+    def line(lg, mins, gp, gs):
+        L = S["leagues"].get(lg)
+        if not L or L["movers"] < 9 or not mins or not gp:
+            return None
+        return {"min": mins, "R": strength.worth(gs, L, S), "R0": strength.worth(L["mean"], L, S), "M": mins / gp + L["m"], "v": ((L["hi"] - L["lo"]) / 2.56) ** 2}
+
+    for pl, keys, eid, nm in out:
         if not pl.get("covered"):
             continue
-        s0, w, x, m, v = pl["seasons"][0], 0, 0, 0, 0
+        s0, cur = pl["seasons"][0], []
         for s in [s0] + [q for q in pl["seasons"][1:] if q["key"] in (s0.get("parts") or [])]:
             lg = LEAGUE_OF.get(s["key"]) or s["key"].split("|")[0]
             if lg == "NCAA":
                 lg = strength.tier(s.get("conf", ""), s["team"])
-            L, i = S["leagues"].get(lg), next((i for i in keys if (i, s["key"]) in t.index), None)
-            if not L or L["movers"] < 9 or i is None:
-                continue
-            r = t.loc[(i, s["key"])]
-            gs = strength.POSS * r.gs / (r["min"] * pace[s["key"]])
-            w, x, m = w + r["min"], x + r["min"] * strength.worth(gs, L, S), m + r["min"] * strength.worth(L["mean"], L, S)
-            v += r["min"] * ((L["hi"] - L["lo"]) / 2.56) ** 2
-        if w >= 60:
-            pl["adj"] = [round(float((x + S["K"] * m / w) / (w + S["K"])), 1), round(float(1.28 * (S["var"][0] + S["var"][1] / w + v / w) ** .5), 1), int(w)]
+            i = next((i for i in keys if (i, s["key"]) in t.index), None)
+            if i is not None:
+                r = t.loc[(i, s["key"])]
+                cur.append(line(lg, float(r["min"]), float(r.gp), strength.POSS * r.gs / (r["min"] * pace[s["key"]])))
+        cur = pd.DataFrame([x for x in cur if x])
+        if not len(cur) or cur["min"].sum() < 60:
+            continue
+        before = [x for k in (f"NBA{eid}", f"NCAA{eid}", nm) for x in past.get(k, []) if not (s0["league"] == "CEBL" and x[1] > 2026)]
+        old = pd.DataFrame([x for x in (line(lg, m, gp, gs) for lg, _, m, gp, gs in before) if x])
+        w = cur["min"].sum()
+        pl["adj"] = [round(float(((cur["min"] * cur.R).sum() + S["K"] * (cur["min"] * cur.R0).sum() / w) / (w + S["K"])), 1),
+                     round(float(1.28 * (S["var"][0] + S["var"][1] / w + (cur["min"] * cur.v).sum() / w) ** .5), 1)]
+        R, M = strength.blend(cur, old)
+        pl["rt"] = round(max(0., float(S["role"][0] + S["role"][1] * R + S["role"][2] * M)), 1)
     for L in S["leagues"].values():  # what a 15 there is worth
         L["w"] = [round(strength.worth(15, {**L, "d": L[k]}, S), 1) for k in ("d", "lo", "hi")]
-    return {"leagues": S["leagues"], "test": S["test"], "made": S["made"]}
+    nba = enrich.regulars(totals[totals.skey == f"NBA-{SEASON}"])
+    avg = S["role"][0] + S["role"][1] * S["leagues"]["NBA"]["mean"] + S["role"][2] * float((nba["min"] / nba.gp).mean())
+    return {"avg": round(avg, 1), "leagues": S["leagues"], "test": S["test"], "made": S["made"], "sd": S["role_sd"], "growth": S["growth"]}
 
 
 def team_games(box, feed_games):
@@ -429,7 +446,7 @@ def main():
             if "pct" not in s and (k, s["key"]) in pct:
                 s["pct"] = pct[(k, s["key"])]
         pl["pos"] = p.get("pos") or pl["pos"][:1]
-        rated.append((pl, ([f"e{p['espn_id']}"] if p.get("espn_id") else []) + [k]))
+        rated.append((pl, ([f"e{p['espn_id']}"] if p.get("espn_id") else []) + [k], p.get("espn_id"), plist.key(p["name"])))
         out.append(pl)
     logos.update(LOGOS)
     uris = {u: data_uri(u, LOGO_W) for u in logos}
@@ -451,7 +468,7 @@ def main():
                      "missing": [nm for nm in v["players"] if plist.key(nm) not in where and nm not in v.get("prospects", {})],
                      "prospects": [{"name": nm, **x} for nm, x in v.get("prospects", {}).items() if plist.key(nm) not in where]}
     levels = rate_players(rated, totals)
-    print("  league-adjusted ratings:", sum("adj" in p for p in out))
+    print("  ratings:", sum("rt" in p for p in out))
     print("prep teams...")
     payload = {"prep": prep.collect(), "built": TODAY.isoformat(), "data_through": newest, "site": "canadians", "current": cur, "in_season": in_season,
                "club_season": feeds.SEASON, "leagues": leagues, "groups": groups, "metrics": [[k, lab] for k, lab, _ in enrich.METRICS], "ranges": enrich.league_ranges(totals), "strength": levels, "canada": canada.collect(),

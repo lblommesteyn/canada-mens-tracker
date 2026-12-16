@@ -228,9 +228,23 @@ def espn():
     save("careers_espn.json", out)
 
 
-JOBS = {"espn": espn, "usports": usports, "cebl": cebl, "europe": europe, "combine": combine, "bio": bio}
+def usports_all(seasons=("2019-20", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26")):
+    """Every U SPORTS player's season totals (all nationalities), with year of eligibility and earlier schools, for strength.py. 2020-21 was not played.
+    One page per team per season, kept in data/raw/strength/usports; also the list of each season's games, which has the games against NCAA teams."""
+    d = DATA / "raw" / "strength" / "usports"
+    d.mkdir(parents=True, exist_ok=True)
+    for y in seasons:
+        urls = {f"games_{y}": f"{HOOPS}/seasongames.php?Gender=MBB&Season={y}"}
+        urls |= {f"{y}_{re.sub('[^A-Za-z]', '', s)}": f"{HOOPS}/teamseason.php?Gender=MBB&Season={y}&Team={TEAMS.get(s, s)}" for s in schools.SITES}
+        for n, u in urls.items():
+            if not (d / f"{n}.html").exists():
+                (d / f"{n}.html").write_text(page(u))
+        print(f"  U SPORTS {y}: {len(list(d.glob(y + '_*')))} team pages", flush=True)
+
+
+JOBS = {"usports_all": usports_all, "espn": espn, "usports": usports, "cebl": cebl, "europe": europe, "combine": combine, "bio": bio}
 if __name__ == "__main__":
-    for j in sys.argv[1:] or JOBS:
+    for j in sys.argv[1:] or [j for j in JOBS if j != "usports_all"]:
         try:
             JOBS[j]()
         except Exception as e:  # noqa: BLE001 - the last saved file stays in use

@@ -59,5 +59,6 @@ Inside Watchlist, or `#depth`. Built by the page from listed position and height
 `check.py` stops a broken build from replacing the live site. If a league's site is down, its last good data is used and the page says so.
 
 ## League strength and Canada games
-- `python strength.py` refits how hard each league is (`data/league_strength.json`); add `--pull` the first time to download past seasons. Run it a few times a season; the daily build only reads the saved file.
+- `python history.py usports_all` saves every U SPORTS player's past seasons (about 290 pages, slowly); add a season to its list each spring.
+- `python strength.py` refits how hard each league is and how players are rated (`data/league_strength.json`, `data/last_season.json`); add `--pull` the first time to download past seasons. Run it a few times a season; the daily build only reads the saved file.
 - `canada.py` reads Canada's qualifier scores and leaders from Wikipedia on every build. `data/canada_olympics.json` is saved once from ESPN. FIBA's own site is not used: its terms do not allow copying its statistics.

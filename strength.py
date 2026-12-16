@@ -1,13 +1,16 @@
-"""How hard each league is to produce in, from players who played in more than one. One-off job: python strength.py
-Writes data/league_strength.json. build.py uses it to put every player's game score on the NBA's scale.
+"""How hard each league is to produce in, from everyone (any nationality) who played in more than one. One-off job: python strength.py
+Writes data/league_strength.json and data/last_season.json. build.py uses them for the league table and the player rating.
 
-Measure: game score per 75 possessions, so fast and slow leagues compare. For each player in two leagues in the same or back-to-back
-seasons: change = strength of the old league - strength of the new one + growth. Weighted least squares over every move since 2018-19.
-The season BEFORE a move is pulled toward the league average (K minutes of it): players move up after lucky years and down after bad ones.
-The past seasons come from data/raw/strength (pull() fetches them once)."""
+Measure: game score per 75 possessions, so fast and slow leagues compare. Every pair of back-to-back (or same-season) lines is used, and most
+pairs are players who STAYED in their league: they show how much a player normally improves at each year of experience, and how far a hot or
+cold season falls back. What a mover gains or loses beyond that is the league. The fit is robust, so a few wrong matches cannot move it.
+People are linked by id where possible; by name only when the name is unique and the career makes sense (moves()).
+The past seasons come from data/raw/strength (pull(), and history.py usports_all for U SPORTS)."""
 import glob
 import json
+import html
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -22,7 +25,7 @@ from players import key
 
 ROOT = Path(__file__).parent
 RAW, OUT = ROOT / "data" / "raw" / "strength", ROOT / "data" / "league_strength.json"
-K, POSS = 300, 75
+K, POSS, LAST = 300, 75, .3
 HIGH = {"ACC", "Big Ten", "Big 12", "SEC", "Big East"}
 MID = {"Atlantic 10", "American", "Mountain West", "Missouri Valley", "Pac-12", "West Coast"}
 WCC = {"San Diego", "Loyola Marymount", "Pacific", "Pepperdine", "Portland", "San Francisco", "Santa Clara", "Saint Mary's", "Seattle U"}  # ESPN's list leaves this conference out
@@ -76,21 +79,53 @@ def pull(last=2026):
                 f.write_text(json.dumps(r.json()["resultSets"][0]))
 
 
+def plain(s):
+    return re.sub(r"[^a-z]", "", str(s).lower().replace("state", "st"))
+
+
+def usports_past():
+    """Season totals for every U SPORTS player from the saved archive pages, with year of eligibility and the schools listed before this one."""
+    out = []
+    text = lambda x: html.unescape(re.sub(r"<[^>]+>", "", x)).replace("\xa0", " ").strip()
+    for f in sorted((RAW / "usports").glob("20*.html")):
+        t, y = f.read_text(), int(f.name[:4]) + 1
+        info = {}
+        for row in re.split(r"<tr", t[t.find("Player roster"):t.find("Game results")], flags=re.I):
+            m, c = re.search(r"Person=([a-z0-9.'-]+)", row), [text(x) for x in re.split(r"<t[dh][^>]*>", row, flags=re.I)[1:]]
+            if m and len(c) >= 7:
+                info[key(c[1])] = (m[1], int(c[4]) if c[4].isdigit() else 0, c[6])
+        a = t.find("Overall scoring summary")
+        for row in re.split(r"<tr", t[a:t.find("Season scoring summary", a)] if a > 0 else "", flags=re.I):
+            c = [text(x) for x in re.split(r"<t[dh][^>]*>", row, flags=re.I)[1:]]
+            if len(c) < 19 or c[0] == "Player" or c[0].startswith("*"):
+                continue
+            two = lambda i: [feeds.n(x) for x in (c[i].split("-") + ["0"])[:2]]
+            n = lambda i: feeds.n(c[i])
+            who, elig, prior = info.get(key(c[0]), (key(c[0]), 0, ""))
+            out.append({"id": "US" + who, "name": key(c[0]), "src": "U SPORTS", "lg": "U SPORTS", "y": float(y), "gp": n(1), "min": n(2), "fgm": two(6)[0], "fga": two(6)[1], "ftm": two(8)[0], "fta": two(8)[1],
+                        "oreb": two(10)[0], "reb": n(11), "pf": n(13), "ast": n(14), "tov": n(15), "blk": n(16), "stl": n(17), "pts": n(18), "elig": elig, "prior": plain(prior)})
+    return pd.DataFrame(out)
+
+
 def lines():
     """One row per player per league per season. y is the year the season ends; CEBL summers are y.5."""
     conf = json.loads((ROOT / "data" / "ncaa_conferences.json").read_text())
     b = pd.read_parquet(ROOT / "data/raw/ncaa_player_box_2026.parquet")
     n = b.groupby(["team_id", "team_location"]).game_id.nunique().reset_index()
     lv = {int(t): tier(c) for t, c in conf.items()} | {int(r.team_id): tier("", r.team_location) for r in n[n.game_id >= 20].itertuples() if str(int(r.team_id)) not in conf}
-    rows = []
+    where = dict(zip(b.team_id, b.team_location))
+    rows, schools = [], {}  # schools: NCAA teams each name played for
 
     def boxes(b, lg, y, who):
         b = b.rename(columns=BOX)
         for c in C:
             b[c] = pd.to_numeric(b[c], errors="coerce").fillna(0)
         b = b[b["min"] > 0].assign(lg=lg if isinstance(lg, str) else b.team_id.map(lv), y=float(y), name=b.athlete_display_name.fillna("").map(key), src=who)
+        if who == "NCAA":
+            for n, x in set(zip(b.name, b.team_id.map(where))):
+                schools.setdefault(n, set()).add(plain(x))
         b = b[b.lg.notna()]
-        rows.append(b.assign(id=who + b.athlete_id.astype(int).astype(str))[C + ["id", "name", "src", "lg", "y"]])
+        rows.append(b.assign(id=who + b.athlete_id.astype(int).astype(str), gp=1)[C + ["gp", "id", "name", "src", "lg", "y"]])
 
     for lg in ("NBA", "NCAA"):
         for y in range(2019, 2028):
@@ -100,40 +135,50 @@ def lines():
     for f in sorted(RAW.glob("G*.json")):
         d = json.loads(f.read_text())
         g = pd.DataFrame(d["rowSet"], columns=d["headers"]).rename(columns=str.lower)
-        rows.append(g.assign(id="GL" + g.player_id.astype(str), name=g.player_name.map(key), src="GL", lg="G League", y=float(f.name[1:5]) + 1)[C + ["id", "name", "src", "lg", "y"]])
+        rows.append(g.assign(id="GL" + g.player_id.astype(str), name=g.player_name.map(key), src="GL", lg="G League", y=float(f.name[1:5]) + 1)[C + ["gp", "id", "name", "src", "lg", "y"]])
     for f in sorted((ROOT / "data/raw/gleague").glob("*.json"))[:1]:
         boxes(pd.DataFrame(json.loads(f.read_text())[0]), "G League", 2027, "GL27")
     for c, lg in (("E", "EuroLeague"), ("U", "EuroCup")):
         for f in sorted(RAW.glob(f"{c}20*.json")):
             rows.append(pd.DataFrame([{"min": p["minutesPlayed"], "pts": p["pointsScored"], "fgm": p["twoPointersMade"] + p["threePointersMade"], "fga": p["twoPointersAttempted"] + p["threePointersAttempted"],
                                        "ftm": p["freeThrowsMade"], "fta": p["freeThrowsAttempted"], "oreb": p["offensiveRebounds"], "reb": p["totalRebounds"], "ast": p["assists"], "stl": p["steals"],
-                                       "blk": p["blocks"], "tov": p["turnovers"], "pf": p["foulsCommited"], "id": "EL" + p["player"]["code"], "name": key(" ".join(p["player"]["name"].split(",")[::-1])),
+                                       "blk": p["blocks"], "tov": p["turnovers"], "pf": p["foulsCommited"], "gp": p["gamesPlayed"], "id": "EL" + p["player"]["code"], "name": key(" ".join(p["player"]["name"].split(",")[::-1])),
                                        "src": "EL", "lg": lg, "y": float(f.name[1:5]) + 1} for p in json.loads(f.read_text())["players"]]))
 
     def feed(games, y):
-        rows.append(pd.DataFrame([{**{c: p.get(c) or 0 for c in C}, "id": g["comp"] + key(p["name"]), "name": key(p["name"]), "src": g["comp"], "lg": g["comp"], "y": y}
+        rows.append(pd.DataFrame([{**{c: p.get(c) or 0 for c in C}, "gp": 1, "id": g["comp"] + key(p["name"]), "name": key(p["name"]), "src": g["comp"], "lg": g["comp"], "y": y}
                                   for g in ({**g, "comp": "CEBL" if g["comp"].startswith("CEBL") else g["comp"]} for g in games) for t in g["teams"] for p in t["players"] if p["min"] > 0]))
 
     for f in glob.glob(str(ROOT / "data/raw/games/last_*.json")):
         feed(json.loads(Path(f).read_text()), 2026.5 if os.path.basename(f) == "last_CEBL.json" else 2027.)
     for c, y in CEBL.items():
         feed([{**json.loads(Path(f).read_text()), "comp": "CEBL"} for f in glob.glob(str(ROOT / f"data/raw/games/genius_CEBL_{c}/*.json"))], y + .5)
-    d = pd.concat(rows, ignore_index=True).groupby(["id", "name", "src", "lg", "y"], as_index=False)[C].sum()
+    us = usports_past()
+    ids = {n: g.id.iloc[0] for n, g in us.groupby("name") if g.id.nunique() == 1}
+    d = pd.concat(rows + [us], ignore_index=True)
+    now = (d.src == "U SPORTS") & ~d.id.str.startswith("US")
+    d.loc[now, "id"] = d.name[now].map(ids).fillna("USnew " + d.name[now])
+    d[["elig", "prior"]] = d[["elig", "prior"]].fillna({"elig": 0, "prior": ""})
+    d = d.groupby(["id", "name", "src", "lg", "y"], as_index=False).agg({**dict.fromkeys(C + ["gp"], "sum"), "elig": "max", "prior": "max"})
     d[C] = d[C].astype(float)
     d = d[(d.lg != "Germany Cup") & (d["min"] > 0)]
     d = d.join(pace(d, ["lg", "y"]), on=["lg", "y"])
     d["gs"] = POSS * gmsc(d) / (d["min"] * d.pace)
-    # past U SPORTS seasons have only points, rebounds, assists and shooting: estimate game score from those
-    f = d[(d["min"] >= 200) & (d.fga > 0)]
-    X = lambda p, r, a, ts: np.c_[np.ones(len(p)), p, r, a, ts, p * ts / 50]
-    per = POSS / (f["min"] * f.pace)
-    B = np.linalg.lstsq(X(f.pts * per, f.reb * per, f.ast * per, (50 * f.pts / (f.fga + .44 * f.fta)).clip(20, 80)), f.gs, rcond=None)[0]
-    up = POSS / d[d.lg == "U SPORTS"].pace.iloc[0]
-    h = pd.DataFrame([{"name": k.split("|")[1], "y": float(x["y"][:4]) + 1, "min": x["gp"] * x["mpg"], "p": up * x["ppg"] / x["mpg"], "r": up * x["rpg"] / x["mpg"], "a": up * x["apg"] / x["mpg"], "ts": x["ts"]}
-                      for k, v in json.loads((ROOT / "data/careers_usports.json").read_text()).items() for x in v["seasons"] if x.get("mpg") and x.get("ts") and x["y"] < "2026"])
-    h["gs"] = X(h.p, h.r, h.a, h.ts.clip(20, 80)) @ B
-    d = pd.concat([d, h.assign(id="U SPORTS" + h.name, src="U SPORTS", lg="U SPORTS")[["id", "name", "src", "lg", "y", "min", "gs"]]], ignore_index=True)
+    d["exp"] = experience(d)
+    d["schools"] = d.name.map(schools)
     return d[(d["min"] >= 60) & d.name.str.contains(" ")]
+
+
+def experience(d):
+    """Years in college so far (1 to 4, 0 when unknown), or "pro". U SPORTS uses eligibility; NCAA counts seasons since the player first appeared."""
+    first = d[d.src == "NCAA"].groupby("id").y.min()
+    e = pd.Series("pro", index=d.index, dtype=object)
+    n = d.src == "NCAA"
+    yr = d.y[n] - d.id[n].map(first) + 1
+    e[n] = np.where(d.id[n].map(first) <= 2019, 0, yr.clip(1, 4)).astype(int)
+    u = d.src == "U SPORTS"
+    e[u] = d.elig[u].clip(0, 4).astype(int)
+    return e
 
 
 def moves(d):
@@ -142,29 +187,54 @@ def moves(d):
     out = []
     for nm, g in d.groupby("name"):
         R = g.to_dict("records") if len(g) > 1 else []
+        school = [x["y"] for x in R if x["lg"] in COLLEGE]
+        early_pro = school and any(x["y"] < max(school) for x in R if x["lg"] not in COLLEGE and x["src"] != "CEBL")
         for a in R:
             for b in R:
-                gap, ca, cb = b["y"] - a["y"], a["lg"] in COLLEGE, b["lg"] in COLLEGE
-                if a is b or not 0 <= gap <= 1 or (gap == 0 and (a["lg"] >= b["lg"] or ca != cb)) or (a["id"] != b["id"] and nm in amb) or (b["lg"].startswith("NCAA") and not ca):
+                gap, sa, sb = b["y"] - a["y"], a["src"], b["src"]
+                ca, cb = a["lg"] in COLLEGE, b["lg"] in COLLEGE
+                if a is b or not 0 <= gap <= 1 or (gap == 0 and (a["lg"] >= b["lg"] or ca != cb)):
                     continue
-                out.append((nm, a["lg"], b["lg"], gap, a["gs"], b["gs"], a["min"], b["min"], ca and cb))
-    return pd.DataFrame(out, columns=["name", "a", "b", "gap", "ya", "yb", "ma", "mb", "col"])
+                if a["id"] != b["id"]:
+                    if nm in amb or (sb == "NCAA" and not ca):  # pros do not go back to the NCAA
+                        continue
+                    if (ca or cb) and early_pro:  # a pro before his last college season is another person
+                        continue
+                    if {sa, sb} == {"NCAA", "U SPORTS"}:  # a transfer counts only when the U SPORTS roster names the NCAA school
+                        u, v = (a, b) if sa == "U SPORTS" else (b, a)
+                        if gap == 0 or sa != "NCAA" or not any(s and s in u["prior"] for s in (v["schools"] or [])):
+                            continue
+                out.append((nm, a["lg"], b["lg"], gap, a["gs"], b["gs"], a["min"], b["min"], ca and cb, f"{'C' if cb else 'P'}{int(a['exp'])}" if ca else "pro", a["min"] / a["gp"], b["min"] / b["gp"]))
+    return pd.DataFrame(out, columns=["name", "a", "b", "gap", "ya", "yb", "ma", "mb", "col", "dev", "mpga", "mpgb"])
 
 
-def fit(p, lgs, mu):
-    ya = ((p.ma * p.ya + K * p.a.map(mu)) / (p.ma + K)).where(p.gap > 0, p.ya)
-    w, r, at = 1 / (6 + 900 / p.ma + 900 / p.mb), np.arange(len(p)), {x: i for i, x in enumerate(lgs)}
-    X = np.zeros((len(p), len(lgs) + 2))
+DEV = ["pro"] + [f"{s}{i}" for s in "CP" for i in range(5)]  # growth over one year: college year i to college (C) or to the pros (P)
+
+
+def fit(p, lgs, mu, k=K):
+    """Coefficients: one per league (NBA = 0), then one year of growth for each stage in DEV."""
+    ya = ((p.ma * p.ya + k * p.a.map(mu)) / (p.ma + k)).where(p.gap > 0, p.ya)
+    w, r, at, dv = 1 / (6 + 900 / p.ma + 900 / p.mb), np.arange(len(p)), {x: i for i, x in enumerate(lgs)}, {x: len(lgs) + i for i, x in enumerate(DEV)}
+    X = np.zeros((len(p), len(lgs) + len(DEV)))
     X[r, p.a.map(at)] += 1
     X[r, p.b.map(at)] -= 1
     X[:, at["NBA"]] = 0  # the NBA is zero; every other league is measured from it
-    X[:, -2], X[:, -1] = p.gap * p.col, p.gap * ~p.col.astype(bool)
-    return np.linalg.solve(X.T @ (X * w.values[:, None]) + np.eye(X.shape[1]) / 100, X.T @ (w * (p.yb - ya)))
+    X[r, p.dev.map(dv)] = p.gap
+    y, c, v = (p.yb - ya).values, None, w.values
+    for _ in range(4):  # robust: pairs that fit very badly count for less
+        c = np.linalg.solve(X.T @ (X * v[:, None]) + np.eye(X.shape[1]) / 100, X.T @ (v * y))
+        e = np.abs(y - X @ c) * np.sqrt(w.values)
+        v = w.values * np.minimum(1, 1.5 / np.maximum(e, 1e-9))
+    return c
+
+
+def grow(p, c, lgs):
+    return p.gap * p.dev.map({x: c[len(lgs) + i] for i, x in enumerate(DEV)})
 
 
 def predict(p, c, lgs, mu):
     at = {x: c[i] if x != "NBA" else 0 for i, x in enumerate(lgs)}
-    return (p.ma * p.ya + K * p.a.map(mu)) / (p.ma + K) + p.a.map(at) - p.b.map(at) + p.gap * np.where(p.col, c[-2], c[-1])
+    return (p.ma * p.ya + K * p.a.map(mu)) / (p.ma + K) + p.a.map(at) - p.b.map(at) + grow(p, c, lgs)
 
 
 def stretch(p, c, lgs, mu):
@@ -173,7 +243,7 @@ def stretch(p, c, lgs, mu):
     at = {x: c[i] if x != "NBA" else 0 for i, x in enumerate(lgs)}
     edge = (p.ma * (p.ya - p.a.map(mu))) / (p.ma + K)
     step = p.a.map(at) - p.b.map(at)
-    return edge, (-step).clip(lower=0), p.a.map(mu) + step + p.gap * np.where(p.col, c[-2], c[-1])
+    return edge, (-step).clip(lower=0), p.a.map(mu) + step + grow(p, c, lgs)
 
 
 def fit_stretch(p, c, lgs, mu):
@@ -182,6 +252,63 @@ def fit_stretch(p, c, lgs, mu):
     w = np.sqrt(1 / (7 + 985 / p.ma + 985 / p.mb))
     X = np.c_[np.ones(len(p)), D, e, e * D]
     return np.linalg.lstsq(X * w.values[:, None], (p.yb - base) * w, rcond=None)[0]
+
+
+def ncaa_games():
+    """Check from outside the model: how U SPORTS teams did against NCAA Division I teams. {level: [games, average NCAA margin]}"""
+    import rosters
+    conf = json.loads((ROOT / "data" / "ncaa_conferences.json").read_text())
+    b = pd.read_parquet(ROOT / "data/raw/ncaa_player_box_2026.parquet")
+    n = b.groupby(["team_id", "team_location"]).game_id.nunique().reset_index()
+    lv = {plain(q.team_location): tier(conf.get(str(int(q.team_id)), ""), q.team_location) for q in n[n.game_id >= 20].itertuples()}
+    us, out = {plain(x) for x in rosters.SITES}, {}
+    for f in sorted((RAW / "usports").glob("games_*.html")):
+        t = f.read_text()
+        for row in re.split(r"<tr", t[t.find("Comment"):], flags=re.I):
+            c = [html.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.split(r"<t[dh][^>]*>", row, flags=re.I)[1:]]
+            i = next((i for i in range(len(c) - 3) if re.fullmatch(r"\d{2,3}", c[i + 1]) and re.fullmatch(r"\d{2,3}", c[i + 3])), None)
+            if i is None or (plain(c[i]) in us) == (plain(c[i + 2]) in us):
+                continue
+            won, gap = plain(c[i]) in us, int(c[i + 1]) - int(c[i + 3])
+            x = lv.get(plain(c[i + 2] if won else c[i]))
+            if x:
+                out.setdefault(x, []).append(-gap if won else gap)
+    return {k: [len(v), round(sum(v) / len(v), 1)] for k, v in out.items()}
+
+
+def role_table(d, leagues, S):
+    """For each season with 200+ minutes: the player's level from the season before (and, at LAST weight, the one before that) next to the minutes he then got."""
+    amb = d.groupby(["src", "name"]).id.nunique()
+    amb = set(amb[amb > 1].reset_index().name)
+    d = d[d.lg.isin(leagues) & ~d.name.isin(amb)].copy()
+    d["R"] = [worth(g, leagues[x], S) for g, x in zip(d.gs, d.lg)]
+    d["R0"] = [worth(leagues[x]["mean"], leagues[x], S) for x in d.lg]
+    d["M"] = d["min"] / d.gp + d.lg.map({k: v["m"] for k, v in leagues.items()})
+    out = []
+    for nm, g in d.groupby("name"):
+        for t in g[g["min"] >= 200].itertuples():
+            h = g[(g.y < t.y) & (g.y >= t.y - 1)]
+            if not len(h) or h["min"].sum() < 150:
+                continue
+            cur, old = h[h.y == h.y.max()], g[(g.y < h.y.max()) & (g.y >= h.y.max() - 1)]
+            out.append((nm, t.lg, t.y, t.M, t.min / t.gp, *blend(cur, old)))
+    return pd.DataFrame(out, columns=["name", "lg", "y", "target", "mpg", "R", "M"])
+
+
+def blend(cur, old):
+    """League-adjusted production (pulled toward the league average) and league-adjusted minutes; the season before counts LAST as much."""
+    w, v = cur["min"].sum(), LAST * old["min"].sum() if len(old) else 0
+    s = lambda c: (cur["min"] * cur[c]).sum() + (LAST * (old["min"] * old[c]).sum() if len(old) else 0)
+    return (s("R") + K * (cur["min"] * cur.R0).sum() / w) / (w + v + K), s("M") / (w + v)
+
+
+def rank_match(t, h):
+    """How well h orders the players of one league and season by the minutes they then played (1 = perfectly)."""
+    s, n = 0., 0
+    for _, g in t.assign(h=h).groupby(["lg", "y"]):
+        if len(g) >= 25:
+            s, n = s + g.h.rank().corr(g.mpg.rank()) * len(g), n + len(g)
+    return round(s / n, 2)
 
 
 def worth(gs, L, S, edge_kept=1.):
@@ -223,11 +350,35 @@ def main():
     lo, hi = np.percentile(np.array(boot), [10, 90], axis=0)
     mv = p[p.a != p.b]
     who = pd.concat([mv[["a", "name"]].set_axis(["lg", "name"], axis=1), mv[["b", "name"]].set_axis(["lg", "name"], axis=1)]).groupby("lg").name.nunique()
-    out = {x: {"d": round(0. if x == "NBA" else c[i], 2), "lo": round(0. if x == "NBA" else lo[i], 2), "hi": round(0. if x == "NBA" else hi[i], 2), "movers": int(who.get(x, 0)), "mean": round(mu[x], 2)} for i, x in enumerate(lgs)}
-    OUT.write_text(json.dumps({"made": time.strftime("%Y-%m-%d"), "K": K, "stretch": [round(float(x), 3) for x in k[1:]], "var": [round(float(va), 2), round(float(vb), 1)], "test": test, "leagues": out}, indent=1))
-    print(test, "var", va, vb, "stretch", k)
+    # minutes: what a player's minutes are worth from league to league, the same way
+    mm = d.assign(mpg=d["min"] / d.gp).groupby("lg").mpg.mean()
+    cm = fit(p.assign(ya=p.mpga, yb=p.mpgb), lgs, mm)
+    z = lambda v, x: round(0. if x == "NBA" else float(v), 2)
+    out = {x: {"d": z(c[i], x), "lo": z(lo[i], x), "hi": z(hi[i], x), "m": z(cm[i], x), "movers": int(who.get(x, 0)), "mean": round(mu[x], 2), "seasons": int(np.floor(d.y[d.lg == x]).nunique())} for i, x in enumerate(lgs)}
+    S = {"K": K, "stretch": [round(float(x), 3) for x in k[1:]]}
+    # the player rating: next season's minutes, on the NBA's scale, from production and minutes now
+    T = role_table(d, {x: v for x, v in out.items() if v["movers"] >= 9}, S)
+    f5, hat, rate = T.name.map(dict(zip(T.name.unique(), rng.integers(0, 5, T.name.nunique())))), np.zeros(len(T)), T.R
+    X = np.c_[np.ones(len(T)), T.R, T.M]
+    for f in range(5):
+        a = (f5 != f).values
+        hat[~a] = X[~a] @ np.linalg.lstsq(X[a], T.target[a], rcond=None)[0]
+    b = np.linalg.lstsq(X, T.target, rcond=None)[0]
+    n = (T.lg == "NBA").values
+    S["role"] = [round(float(x), 3) for x in b]
+    S["role_sd"] = round(float((T.target - hat).std()), 1)
+    test["role"] = {"players": len(T), "all": [rank_match(T, rate), rank_match(T, hat)], "nba": [rank_match(T[n], rate[n]), rank_match(T[n], hat[n])]}
+    test["ncaa"] = ncaa_games()
+    OUT.write_text(json.dumps({"made": time.strftime("%Y-%m-%d"), **S, "var": [round(float(va), 2), round(float(vb), 1)], "test": test, "growth": {x: round(float(c[len(lgs) + i]), 2) for i, x in enumerate(DEV)}, "leagues": out}, indent=1))
+    # last season for the players on the site
+    past, names = {}, {key(q["name"]) for q in json.loads((ROOT / "data" / "players.json").read_text())}
+    for q in d[d.name.isin(names) & d.y.between(2025.5, 2026)].itertuples():
+        past.setdefault(q.id if q.src in ("NBA", "NCAA") else q.name, []).append([q.lg, q.y, round(q.min), int(q.gp), round(q.gs, 2)])
+    (ROOT / "data" / "last_season.json").write_text(json.dumps(past, ensure_ascii=False))
+    print(test, "var", va, vb, "stretch", k, "role", b)
+    print("growth in one year:", dict(zip(DEV, c[len(lgs):].round(2))))
     for x, v in sorted(out.items(), key=lambda i: -i[1]["d"]):
-        print(f"{x:14} {v['d']:6} [{v['lo']}, {v['hi']}]  {v['movers']} players, league average {v['mean']}")
+        print(f"{x:14} {v['d']:6} [{v['lo']}, {v['hi']}]  {v['movers']} players, league average {v['mean']}, minutes {v['m']}, {v['seasons']} seasons")
 
 
 if __name__ == "__main__":
