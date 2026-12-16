@@ -21,7 +21,7 @@ from players import key
 DATA = Path(__file__).parent / "data"
 UA = {"User-Agent": "mens-tracker/0.1"}
 HOOPS = "https://usportshoops.ca/history"
-TEAMS = {"StFX": "StFX", "TMU": "TMU", "UBCO": "UBC+Okanagan", "UFV": "Fraser+Valley", "Saint Mary's": "Saint+Marys", "Queen's": "Queens", "Bishop's": "Bishops",
+TEAMS = {"StFX": "StFX", "TMU": "TMUnow", "Laurier": "WLUteam", "UBCO": "UBCOKN", "UFV": "UFV", "Saint Mary's": "Saint+Marys", "Queen's": "Queens", "Bishop's": "Bishops",
          "Cape Breton": "Cape+Breton", "Ontario Tech": "Ontario+Tech", "Thompson Rivers": "Thompson+Rivers", "Trinity Western": "Trinity+Western", "Mount Royal": "Mount+Royal"}
 
 
