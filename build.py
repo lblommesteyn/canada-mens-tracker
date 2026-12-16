@@ -18,6 +18,7 @@ import enrich
 import espn
 import feeds
 import players as plist
+import prep
 import upcoming
 
 ROOT = Path(__file__).parent
@@ -416,7 +417,8 @@ def main():
         groups[g] = {"note": v["note"], "ids": ids, "link": v.get("link", ""),
                      "missing": [nm for nm in v["players"] if plist.key(nm) not in where and nm not in v.get("prospects", {})],
                      "prospects": [{"name": nm, **x} for nm, x in v.get("prospects", {}).items() if plist.key(nm) not in where]}
-    payload = {"built": TODAY.isoformat(), "data_through": newest, "site": "canadians", "current": cur, "in_season": in_season,
+    print("prep teams...")
+    payload = {"prep": prep.collect(), "built": TODAY.isoformat(), "data_through": newest, "site": "canadians", "current": cur, "in_season": in_season,
                "club_season": feeds.SEASON, "leagues": leagues, "groups": groups, "metrics": [[k, lab] for k, lab, _ in enrich.METRICS], "stale": feeds.STALE, "players": out}
     svg = base64.b64encode((ROOT / "data" / "brand" / "cb-logo.svg").read_bytes()).decode()
     html = (ROOT / "template.html").read_text().replace("/*__DATA__*/null", json.dumps(payload, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")).replace(

@@ -15,6 +15,7 @@ mkdir -p data/raw && tar -xzf data/seed.tar.gz      # season so far, so the firs
 | File | What it does |
 |---|---|
 | `data/groups.json` | The Watchlist groups (senior pool, age groups). Add or remove names here. `prospects` holds school, position, height (inches) and plans for players not yet in a covered league |
+| `data/prep_teams.json` | Which schedule page belongs to each youth player's school. In `groups.json`, `"ok": 1` means the school is confirmed for this season |
 | `data/extra.json` | `[{"name": "..."}]` Canadians to add when their league doesn't list nationality |
 | `data/exclude.json` | Names to leave out: plays for another country, or shares a Canadian's name |
 | `data/not_same_player.json` | A CEBL pro and a U SPORTS player who only share a name |
@@ -24,6 +25,10 @@ mkdir -p data/raw && tar -xzf data/seed.tar.gz      # season so far, so the firs
 ## Morning email
 
 Off until these repository secrets exist: `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` (a Gmail app password) and `EMAIL_TO` (comma-separated). Every run attaches a preview (`email-preview` under Artifacts).
+
+## Depth chart
+
+Inside Watchlist, or `#depth`. Built by the page from listed position and height (guards under 6'8", wings, bigs 6'9" and up), then sorted by league level (`TIER` in `template.html`) and minutes.
 
 ## Sources
 
@@ -42,6 +47,8 @@ Off until these repository secrets exist: `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` 
 **Height and weight** use the most recent source that has them, and the page names it: current team, earlier ESPN rosters and profiles, EuroLeague and G League registrations, NBA records, the U SPORTS archive (usportshoops.ca), Draft Combine, Wikidata.
 
 **Percentiles** compare a player with every regular in his own league (10+ minutes, a quarter of the league's most games), not only Canadians. Counting stats are per 36 minutes. They say nothing about how strong the league is.
+
+`prep.py` collects scores for the youth groups' high school and prep teams (MaxPreps, OSBA's ticker).
 
 ## Now and then
 

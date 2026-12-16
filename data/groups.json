@@ -101,7 +101,8 @@
     "ht": 80,
     "school": "Fort Erie International Academy",
     "cls": 2027,
-    "next": "Committed to Ohio State"
+    "next": "Committed to Ohio State",
+    "ok": 1
    },
    "Emmanuel Oko-Oboh": {
     "pos": "F",
@@ -124,7 +125,8 @@
     "role": "U18 AmeriCup, gold medal",
     "school": "IMG Academy (FL)",
     "cls": 2027,
-    "next": "Committed to SMU"
+    "next": "Committed to SMU",
+    "ok": 1
    },
    "Paul Osaruyi": {
     "pos": "F",
@@ -134,7 +136,8 @@
     "role": "Training camp",
     "cls": 2027,
     "yob": 2008,
-    "next": "Final four: Kansas, Mississippi State, Pittsburgh, West Virginia"
+    "next": "Final four: Kansas, Mississippi State, Pittsburgh, West Virginia",
+    "ok": 1
    },
    "Lyris Robinson": {
     "home": "Houston, TX",
@@ -143,38 +146,45 @@
     "ht": 77,
     "school": "Bella Vista Prep (AZ)",
     "cls": 2027,
-    "next": "Committed to West Virginia"
+    "next": "Committed to West Virginia",
+    "ok": 1
    },
    "CJ Roberts": {
     "pos": "G",
     "ht": 68,
     "home": "Chatham, ON",
-    "role": "Training camp"
+    "role": "Training camp",
+    "school": "Ridley College",
+    "ok": 1
    },
    "Kyree Taylor": {
     "pos": "G",
     "ht": 72,
     "home": "Toronto, ON",
-    "role": "Training camp"
+    "role": "Training camp",
+    "school": "Orangeville Prep",
+    "ok": 1
    },
    "Javion Tyndale": {
     "pos": "G",
-    "school": "Montverde Academy",
+    "school": "Montverde Academy (FL)",
     "home": "Mississauga, ON",
     "role": "U18 AmeriCup, gold medal, tournament MVP",
     "ht": 68,
     "cls": 2027,
     "yob": 2008,
-    "next": "Committed to Seton Hall"
+    "next": "Committed to Seton Hall",
+    "ok": 1
    },
    "Amari Upshaw": {
     "pos": "G",
     "ht": 76,
-    "school": "Citadel High",
+    "school": "Fort Erie International Academy",
     "home": "Halifax, NS",
     "role": "Training camp",
     "cls": 2027,
-    "yob": 2008
+    "yob": 2008,
+    "ok": 1
    },
    "Mateo Vigneault": {
     "pos": "G",
@@ -189,7 +199,9 @@
     "role": "U18 AmeriCup, gold medal",
     "pos": "G",
     "ht": 73,
-    "cls": 2027
+    "cls": 2027,
+    "school": "Royal Crown Academic School",
+    "ok": 1
    },
    "Nathan Yambayamba": {
     "home": "Edmonton, AB",
@@ -249,11 +261,12 @@
    "Isaiah Clarke": {
     "pos": "F",
     "ht": 78,
-    "school": "Triple Balance",
+    "school": "Bella Vista Prep (AZ)",
     "home": "Mississauga, ON",
     "role": "U17 World Cup",
     "yob": 2009,
-    "cls": 2028
+    "cls": 2028,
+    "ok": 1
    },
    "Noah D'Acre": {
     "pos": "G",
@@ -295,7 +308,8 @@
     "home": "Oakville, ON",
     "role": "U17 World Cup",
     "yob": 2009,
-    "cls": 2028
+    "cls": 2028,
+    "ok": 1
    },
    "Malik Idbihi": {
     "home": "Bonn, Germany",
@@ -307,7 +321,8 @@
     "school": "Fort Erie International Academy",
     "home": "Montreal, QC",
     "role": "U17 World Cup",
-    "yob": 2009
+    "yob": 2009,
+    "ok": 1
    },
    "Illia Maydan": {
     "home": "North Vancouver, BC",
@@ -316,14 +331,18 @@
    "Liam Mitakaro": {
     "pos": "G",
     "ht": 74,
-    "school": "Iowa United",
+    "school": "Bella Vista Prep (AZ)",
     "home": "Edmonton, AB",
     "role": "U17 World Cup",
-    "yob": 2009
+    "yob": 2009,
+    "ok": 1
    },
    "Ranko Rascanin": {
     "home": "Toronto, ON",
-    "role": "Training camp"
+    "role": "Training camp",
+    "school": "Orangeville Prep",
+    "ok": 1,
+    "pos": "C"
    },
    "Kenyon St. Louis": {
     "pos": "G",
@@ -344,7 +363,8 @@
     "home": "Haslett, MI",
     "role": "U17 World Cup",
     "yob": 2009,
-    "cls": 2027
+    "cls": 2027,
+    "ok": 1
    },
    "Zane Zilliax": {
     "home": "Seattle, WA",

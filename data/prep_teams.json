@@ -1,0 +1,11 @@
+{
+ "Montverde Academy (FL)": {"league": "US prep", "maxpreps": "fl/montverde/montverde-academy-eagles"},
+ "IMG Academy (FL)": {"league": "US prep", "maxpreps": "fl/bradenton/img-academy-ascenders"},
+ "La Lumiere School (IN)": {"league": "US prep", "maxpreps": "in/la-porte/la-lumiere-lakers"},
+ "Bella Vista Prep (AZ)": {"league": "US prep", "maxpreps": "az/phoenix/cia-bella-vista-eybl-bears"},
+ "Dream City Christian School (AZ)": {"league": "US prep", "maxpreps": "az/glendale/dream-city-christian-national-eagles"},
+ "Fort Erie International Academy": {"league": "OSBA", "osba": "Fort Erie International Academy", "div": "OSBA Mens"},
+ "Orangeville Prep": {"league": "OSBA", "osba": "Orangeville Prep", "div": "OSBA Mens"},
+ "Royal Crown Academic School": {"league": "OSBA", "osba": "Royal Crown School", "div": "OSBA Mens"},
+ "Ridley College": {"league": "OSBA", "osba": "Ridley College", "div": "OSBA Mens"}
+}
