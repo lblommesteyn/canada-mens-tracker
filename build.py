@@ -19,6 +19,8 @@ import espn
 import feeds
 import players as plist
 import prep
+import canada
+import strength
 import upcoming
 
 ROOT = Path(__file__).parent
@@ -309,7 +311,7 @@ def club_games(feed_games, pool):
 def season_totals(box, feed_games):
     """One line per player per league season, for EVERYONE in the league, as the base for percentiles."""
     b = box.assign(id=box.athlete_id.astype(int).map(lambda i: f"e{i}"))
-    cols = {"minutes": "min", "points": "pts", "rebounds": "reb", "offensive_rebounds": "oreb", "assists": "ast", "steals": "stl", "blocks": "blk", "turnovers": "tov",
+    cols = {"minutes": "min", "points": "pts", "rebounds": "reb", "offensive_rebounds": "oreb", "assists": "ast", "steals": "stl", "blocks": "blk", "turnovers": "tov", "fouls": "pf",
             "field_goals_made": "fgm", "free_throws_made": "ftm",
             "field_goals_attempted": "fga", "three_point_field_goals_made": "tpm", "three_point_field_goals_attempted": "tpa", "free_throws_attempted": "fta"}
     t = b.groupby(["id", "skey"])[list(cols)].sum().rename(columns=cols).astype(float)
@@ -320,6 +322,33 @@ def season_totals(box, feed_games):
     if rows:
         out.append(pd.DataFrame(rows).groupby(["id", "skey"], as_index=False).sum())
     return pd.concat(out, ignore_index=True)
+
+
+def rate_players(out, totals):
+    """Adds adj = [his game score per 75 possessions on the NBA's scale, half the width of the 80% range, minutes] from the leagues in his current season.
+    Leagues linked by fewer than 9 players (data/league_strength.json) are not rated."""
+    S = json.loads((ROOT / "data" / "league_strength.json").read_text())
+    pace, t = strength.pace(totals, "skey"), totals.assign(gs=strength.gmsc(totals)).set_index(["id", "skey"])
+    for pl, keys in out:
+        if not pl.get("covered"):
+            continue
+        s0, w, x, m, v = pl["seasons"][0], 0, 0, 0, 0
+        for s in [s0] + [q for q in pl["seasons"][1:] if q["key"] in (s0.get("parts") or [])]:
+            lg = LEAGUE_OF.get(s["key"]) or s["key"].split("|")[0]
+            if lg == "NCAA":
+                lg = strength.tier(s.get("conf", ""), s["team"])
+            L, i = S["leagues"].get(lg), next((i for i in keys if (i, s["key"]) in t.index), None)
+            if not L or L["movers"] < 9 or i is None:
+                continue
+            r = t.loc[(i, s["key"])]
+            gs = strength.POSS * r.gs / (r["min"] * pace[s["key"]])
+            w, x, m = w + r["min"], x + r["min"] * strength.worth(gs, L, S), m + r["min"] * strength.worth(L["mean"], L, S)
+            v += r["min"] * ((L["hi"] - L["lo"]) / 2.56) ** 2
+        if w >= 60:
+            pl["adj"] = [round(float((x + S["K"] * m / w) / (w + S["K"])), 1), round(float(1.28 * (S["var"][0] + S["var"][1] / w + v / w) ** .5), 1), int(w)]
+    for L in S["leagues"].values():  # what a 15 there is worth
+        L["w"] = [round(strength.worth(15, {**L, "d": L[k]}, S), 1) for k in ("d", "lo", "hi")]
+    return {"leagues": S["leagues"], "test": S["test"], "made": S["made"]}
 
 
 def team_games(box, feed_games):
@@ -379,7 +408,7 @@ def main():
         for me, op, ha in ((g["home"], g["away"], "vs"), (g["away"], g["home"], "@")):
             sched.setdefault((g["lg"], plist.key(me)), []).append([g["t"], g["lg"], me, op, ha])
     club = club_games(feed_games, pool)
-    data_date, logos, out = box.game_date.max(), {}, []
+    data_date, logos, out, rated = box.game_date.max(), {}, [], []
     for p in pool:
         pl = build_player(p, box, shots, data_date, logos)
         if pl["covered"]:
@@ -400,6 +429,7 @@ def main():
             if "pct" not in s and (k, s["key"]) in pct:
                 s["pct"] = pct[(k, s["key"])]
         pl["pos"] = p.get("pos") or pl["pos"][:1]
+        rated.append((pl, ([f"e{p['espn_id']}"] if p.get("espn_id") else []) + [k]))
         out.append(pl)
     logos.update(LOGOS)
     uris = {u: data_uri(u, LOGO_W) for u in logos}
@@ -420,9 +450,11 @@ def main():
                      "tags": [{**{k: t[k] for k in ("tag", "short", "what", "link")}, "ids": [i for i in ids if plist.key(pool[i]["name"]) in {plist.key(n) for n in t["players"]}]} for t in v.get("tags", [])],
                      "missing": [nm for nm in v["players"] if plist.key(nm) not in where and nm not in v.get("prospects", {})],
                      "prospects": [{"name": nm, **x} for nm, x in v.get("prospects", {}).items() if plist.key(nm) not in where]}
+    levels = rate_players(rated, totals)
+    print("  league-adjusted ratings:", sum("adj" in p for p in out))
     print("prep teams...")
     payload = {"prep": prep.collect(), "built": TODAY.isoformat(), "data_through": newest, "site": "canadians", "current": cur, "in_season": in_season,
-               "club_season": feeds.SEASON, "leagues": leagues, "groups": groups, "metrics": [[k, lab] for k, lab, _ in enrich.METRICS], "ranges": enrich.league_ranges(totals),
+               "club_season": feeds.SEASON, "leagues": leagues, "groups": groups, "metrics": [[k, lab] for k, lab, _ in enrich.METRICS], "ranges": enrich.league_ranges(totals), "strength": levels, "canada": canada.collect(),
                "stale": feeds.STALE, "players": out}
     svg = base64.b64encode((ROOT / "data" / "brand" / "cb-logo.svg").read_bytes()).decode()
     html = (ROOT / "template.html").read_text().replace("/*__DATA__*/null", json.dumps(payload, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")).replace(

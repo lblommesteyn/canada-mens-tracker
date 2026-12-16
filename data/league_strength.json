@@ -1,0 +1,164 @@
+{
+ "made": "2026-12-16",
+ "K": 300,
+ "stretch": [
+  0.27,
+  0.883,
+  -0.056
+ ],
+ "var": [
+  6.01,
+  1109.4
+ ],
+ "test": {
+  "moves": 5109,
+  "model": 2.51,
+  "without_stretch": 2.56,
+  "stars_up_bias": 0.07,
+  "same_numbers": 3.47,
+  "league_average": 3.15,
+  "inside_80": 0.81
+ },
+ "leagues": {
+  "ABA League": {
+   "d": -4.47,
+   "lo": -5.52,
+   "hi": -3.6,
+   "movers": 42,
+   "mean": 12.07
+  },
+  "Australia NBL": {
+   "d": -4.58,
+   "lo": -5.91,
+   "hi": -3.39,
+   "movers": 19,
+   "mean": 13.56
+  },
+  "CEBL": {
+   "d": -5.69,
+   "lo": -6.01,
+   "hi": -5.35,
+   "movers": 196,
+   "mean": 11.99
+  },
+  "EuroCup": {
+   "d": -3.88,
+   "lo": -4.37,
+   "hi": -3.43,
+   "movers": 599,
+   "mean": 12.02
+  },
+  "EuroLeague": {
+   "d": -1.68,
+   "lo": -2.36,
+   "hi": -1.05,
+   "movers": 528,
+   "mean": 12.67
+  },
+  "G League": {
+   "d": -4.92,
+   "lo": -5.08,
+   "hi": -4.78,
+   "movers": 1234,
+   "mean": 13.48
+  },
+  "Germany BBL": {
+   "d": -5.46,
+   "lo": -6.21,
+   "hi": -4.76,
+   "movers": 79,
+   "mean": 12.27
+  },
+  "Iceland Urvalsdeild": {
+   "d": -9.53,
+   "lo": -13.89,
+   "hi": 0.0,
+   "movers": 2,
+   "mean": 12.76
+  },
+  "Italy LBA": {
+   "d": -3.5,
+   "lo": -4.21,
+   "hi": -2.84,
+   "movers": 96,
+   "mean": 12.22
+  },
+  "Mexico LNBP": {
+   "d": -6.27,
+   "lo": -7.6,
+   "hi": -5.09,
+   "movers": 11,
+   "mean": 12.17
+  },
+  "NBA": {
+   "d": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "movers": 814,
+   "mean": 13.38
+  },
+  "NCAA high": {
+   "d": -5.12,
+   "lo": -5.3,
+   "hi": -4.94,
+   "movers": 2156,
+   "mean": 12.28
+  },
+  "NCAA low": {
+   "d": -7.72,
+   "lo": -7.95,
+   "hi": -7.52,
+   "movers": 2144,
+   "mean": 11.15
+  },
+  "NCAA mid": {
+   "d": -6.63,
+   "lo": -6.86,
+   "hi": -6.42,
+   "movers": 1906,
+   "mean": 11.67
+  },
+  "Poland PLK": {
+   "d": -6.15,
+   "lo": -7.85,
+   "hi": -4.76,
+   "movers": 20,
+   "mean": 12.27
+  },
+  "Romania LNBM": {
+   "d": -12.98,
+   "lo": -13.52,
+   "hi": 0.0,
+   "movers": 1,
+   "mean": 12.77
+  },
+  "Spain ACB": {
+   "d": -3.94,
+   "lo": -4.76,
+   "hi": -3.14,
+   "movers": 88,
+   "mean": 13.12
+  },
+  "Sweden SBL": {
+   "d": -7.98,
+   "lo": -9.75,
+   "hi": -6.11,
+   "movers": 10,
+   "mean": 12.17
+  },
+  "U SPORTS": {
+   "d": -7.4,
+   "lo": -9.29,
+   "hi": -5.54,
+   "movers": 9,
+   "mean": 9.65
+  },
+  "UK SLB": {
+   "d": -5.75,
+   "lo": -6.52,
+   "hi": -5.08,
+   "movers": 32,
+   "mean": 11.88
+  }
+ }
+}

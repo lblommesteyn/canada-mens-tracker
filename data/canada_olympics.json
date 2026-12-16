@@ -1,0 +1,303 @@
+{
+ "games": [
+  {
+   "d": "2024-07-27",
+   "opp": "Greece",
+   "us": 86,
+   "them": 79
+  },
+  {
+   "d": "2024-07-30",
+   "opp": "Australia",
+   "us": 93,
+   "them": 83
+  },
+  {
+   "d": "2024-08-02",
+   "opp": "Spain",
+   "us": 88,
+   "them": 85
+  },
+  {
+   "d": "2024-08-06",
+   "opp": "France",
+   "us": 73,
+   "them": 82
+  }
+ ],
+ "players": [
+  {
+   "name": "Shai Gilgeous-Alexander",
+   "gp": 4,
+   "min": 120,
+   "pts": 84,
+   "reb": 17,
+   "ast": 16,
+   "stl": 6,
+   "blk": 5,
+   "tov": 7,
+   "fgm": 27,
+   "fga": 50,
+   "tpm": 4,
+   "tpa": 12,
+   "ftm": 26,
+   "fta": 36,
+   "g": [
+    21,
+    16,
+    20,
+    27
+   ]
+  },
+  {
+   "name": "RJ Barrett",
+   "gp": 4,
+   "min": 114,
+   "pts": 79,
+   "reb": 15,
+   "ast": 14,
+   "stl": 4,
+   "blk": 0,
+   "tov": 8,
+   "fgm": 28,
+   "fga": 48,
+   "tpm": 7,
+   "tpa": 16,
+   "ftm": 16,
+   "fta": 19,
+   "g": [
+    23,
+    24,
+    16,
+    16
+   ]
+  },
+  {
+   "name": "Dillon Brooks",
+   "gp": 4,
+   "min": 95,
+   "pts": 45,
+   "reb": 15,
+   "ast": 6,
+   "stl": 5,
+   "blk": 0,
+   "tov": 5,
+   "fgm": 15,
+   "fga": 37,
+   "tpm": 6,
+   "tpa": 13,
+   "ftm": 9,
+   "fta": 10,
+   "g": [
+    14,
+    16,
+    13,
+    2
+   ]
+  },
+  {
+   "name": "Luguentz Dort",
+   "gp": 4,
+   "min": 81,
+   "pts": 27,
+   "reb": 6,
+   "ast": 6,
+   "stl": 5,
+   "blk": 1,
+   "tov": 3,
+   "fgm": 9,
+   "fga": 19,
+   "tpm": 5,
+   "tpa": 15,
+   "ftm": 4,
+   "fta": 4,
+   "g": [
+    8,
+    11,
+    0,
+    8
+   ]
+  },
+  {
+   "name": "Dwight Powell",
+   "gp": 4,
+   "min": 90,
+   "pts": 26,
+   "reb": 23,
+   "ast": 3,
+   "stl": 5,
+   "blk": 0,
+   "tov": 4,
+   "fgm": 9,
+   "fga": 10,
+   "tpm": 0,
+   "tpa": 0,
+   "ftm": 8,
+   "fta": 10,
+   "g": [
+    6,
+    7,
+    9,
+    4
+   ]
+  },
+  {
+   "name": "Andrew Nembhard",
+   "gp": 4,
+   "min": 74,
+   "pts": 25,
+   "reb": 6,
+   "ast": 5,
+   "stl": 2,
+   "blk": 0,
+   "tov": 8,
+   "fgm": 10,
+   "fga": 17,
+   "tpm": 3,
+   "tpa": 6,
+   "ftm": 2,
+   "fta": 2,
+   "g": [
+    2,
+    5,
+    18,
+    0
+   ]
+  },
+  {
+   "name": "Jamal Murray",
+   "gp": 4,
+   "min": 83,
+   "pts": 24,
+   "reb": 12,
+   "ast": 15,
+   "stl": 2,
+   "blk": 2,
+   "tov": 9,
+   "fgm": 9,
+   "fga": 31,
+   "tpm": 2,
+   "tpa": 14,
+   "ftm": 4,
+   "fta": 4,
+   "g": [
+    8,
+    5,
+    4,
+    7
+   ]
+  },
+  {
+   "name": "Khem Birch",
+   "gp": 4,
+   "min": 24,
+   "pts": 13,
+   "reb": 10,
+   "ast": 1,
+   "stl": 0,
+   "blk": 2,
+   "tov": 0,
+   "fgm": 6,
+   "fga": 11,
+   "tpm": 0,
+   "tpa": 0,
+   "ftm": 1,
+   "fta": 2,
+   "g": [
+    0,
+    6,
+    2,
+    5
+   ]
+  },
+  {
+   "name": "Trey Lyles",
+   "gp": 4,
+   "min": 44,
+   "pts": 8,
+   "reb": 7,
+   "ast": 3,
+   "stl": 0,
+   "blk": 0,
+   "tov": 1,
+   "fgm": 2,
+   "fga": 11,
+   "tpm": 1,
+   "tpa": 4,
+   "ftm": 3,
+   "fta": 6,
+   "g": [
+    0,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "name": "Kelly Olynyk",
+   "gp": 4,
+   "min": 36,
+   "pts": 6,
+   "reb": 8,
+   "ast": 1,
+   "stl": 0,
+   "blk": 0,
+   "tov": 2,
+   "fgm": 2,
+   "fga": 12,
+   "tpm": 0,
+   "tpa": 4,
+   "ftm": 2,
+   "fta": 4,
+   "g": [
+    4,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "Nickeil Alexander-Walker",
+   "gp": 4,
+   "min": 38,
+   "pts": 3,
+   "reb": 3,
+   "ast": 0,
+   "stl": 0,
+   "blk": 0,
+   "tov": 0,
+   "fgm": 0,
+   "fga": 8,
+   "tpm": 0,
+   "tpa": 5,
+   "ftm": 3,
+   "fta": 4,
+   "g": [
+    0,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Melvin Ejim",
+   "gp": 1,
+   "min": 1,
+   "pts": 0,
+   "reb": 0,
+   "ast": 0,
+   "stl": 0,
+   "blk": 0,
+   "tov": 0,
+   "fgm": 0,
+   "fga": 0,
+   "tpm": 0,
+   "tpa": 0,
+   "ftm": 0,
+   "fta": 0,
+   "g": [
+    0
+   ]
+  }
+ ]
+}

@@ -13,4 +13,6 @@ for p in d["players"]:
 print(f"{n} players with games", lv, "| stale leagues:", d["stale"] or "none", "| next games:", sum(bool(p.get("next")) for p in d["players"]))
 assert n > 600, "too few players with games"
 assert lv.get("NBA", 0) >= 10 and lv.get("NCAA", 0) >= 100 and lv.get("U SPORTS", 0) >= 350 and lv.get("Overseas", 0) >= 35, "a level is missing"
+assert sum("adj" in p for p in d["players"]) >= 400, "league-adjusted ratings are missing"
+assert len(d["canada"]["games"]) >= 10, "Canada games are missing"
 assert len(d["stale"]) <= 8, "most leagues failed today"

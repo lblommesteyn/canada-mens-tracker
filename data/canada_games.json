@@ -1,0 +1,218 @@
+[
+ {
+  "d": "2025-11-28",
+  "opp": "Bahamas",
+  "home": false,
+  "place": "",
+  "us": 111,
+  "them": 75,
+  "lead": [
+   "Wiltjer 22",
+   "three players 6",
+   "Bell-Haynes 7"
+  ],
+  "olead": [
+   "Bridgewater 15",
+   "Jones 8",
+   "Bridgewater 12"
+  ]
+ },
+ {
+  "d": "2025-12-01",
+  "opp": "Bahamas",
+  "home": true,
+  "place": "",
+  "us": 94,
+  "them": 88,
+  "lead": [
+   "Bell-Haynes 17",
+   "Kennedy 6",
+   "Bell-Haynes 10"
+  ],
+  "olead": [
+   "Clarke 20",
+   "Burrows 7",
+   "Clarke 13"
+  ]
+ },
+ {
+  "d": "2026-02-26",
+  "opp": "Puerto Rico",
+  "home": false,
+  "place": "",
+  "us": 96,
+  "them": 85,
+  "lead": [
+   "Carr 35",
+   "Bediako 7",
+   "Carr 9"
+  ],
+  "olead": [
+   "Plummer 22",
+   "Piñeiro 9",
+   "Piñeiro, Zeigler 5"
+  ]
+ },
+ {
+  "d": "2026-03-01",
+  "opp": "Jamaica",
+  "home": false,
+  "place": "",
+  "us": 97,
+  "them": 81,
+  "lead": [
+   "Carr 17",
+   "Bediako 9",
+   "Carr 7"
+  ],
+  "olead": [
+   "De Lattibeaudiere 23",
+   "De Lattibeaudiere 11",
+   "Thelwell 5"
+  ]
+ },
+ {
+  "d": "2026-07-03",
+  "opp": "Puerto Rico",
+  "home": true,
+  "place": "",
+  "us": 110,
+  "them": 84,
+  "lead": [
+   "Gilgeous-Alexander 26",
+   "three players 5",
+   "Alexander-Walker 7"
+  ],
+  "olead": [
+   "Romero 17",
+   "Freeman 9",
+   "three players 4"
+  ]
+ },
+ {
+  "d": "2026-07-06",
+  "opp": "Jamaica",
+  "home": true,
+  "place": "",
+  "us": 116,
+  "them": 78,
+  "lead": [
+   "Brooks 20",
+   "Wiltjer 5",
+   "Gilgeous-Alexander, R. Nembhard 5"
+  ],
+  "olead": [
+   "Thelwell 25",
+   "Thompson 8",
+   "Bailey, Thelwell 3"
+  ]
+ },
+ {
+  "d": "2026-08-27",
+  "opp": "Panama",
+  "home": false,
+  "place": "",
+  "us": 86,
+  "them": 66,
+  "lead": [
+   "Bell-Haynes 18",
+   "Birch 8",
+   "Carr 12"
+  ],
+  "olead": [
+   "Rodríguez 17",
+   "Romero 8",
+   "Gaskins 9"
+  ]
+ },
+ {
+  "d": "2026-08-31",
+  "opp": "Argentina",
+  "home": true,
+  "place": "",
+  "us": 97,
+  "them": 92,
+  "lead": [
+   "Alexander-Walker 26",
+   "Kabengele 11",
+   "Carr 8"
+  ],
+  "olead": [
+   "Laprovíttola 31",
+   "Bolmaro 7",
+   "Bolmaro, Campazzo 5"
+  ]
+ },
+ {
+  "d": "2026-11-26",
+  "opp": "Uruguay",
+  "home": false,
+  "place": "",
+  "us": 78,
+  "them": 84,
+  "lead": [
+   "Olynyk 21",
+   "Scrubb 10",
+   "Bell-Haynes 6"
+  ],
+  "olead": [
+   "Véscovi 17",
+   "Taboada 8",
+   "Rodríguez, Véscovi 8"
+  ]
+ },
+ {
+  "d": "2026-11-29",
+  "opp": "Argentina",
+  "home": false,
+  "place": "",
+  "us": 68,
+  "them": 85,
+  "lead": [
+   "Olynyk 14",
+   "Olynyk 8",
+   "four players 2"
+  ],
+  "olead": [
+   "Corbalán, Laprovíttola 15",
+   "Cáffaro 9",
+   "Laprovíttola 8"
+  ]
+ },
+ {
+  "d": "2027-02-25",
+  "opp": "Panama",
+  "home": true,
+  "place": "",
+  "us": null,
+  "them": null,
+  "lead": [
+   "",
+   "",
+   ""
+  ],
+  "olead": [
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "d": "2027-02-28",
+  "opp": "Uruguay",
+  "home": true,
+  "place": "",
+  "us": null,
+  "them": null,
+  "lead": [
+   "",
+   "",
+   ""
+  ],
+  "olead": [
+   "",
+   "",
+   ""
+  ]
+ }
+]
