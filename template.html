@@ -65,6 +65,7 @@ body { color: var(--ink); font-family: var(--body); font-size: 14px; line-height
 .banner .b2 span { display: block; font-size: .4em; letter-spacing: .12em; color: #ba0c2f; font-weight: 700; margin-top: 6px; }
 .banner img { width: 78px; }
 .banner .meta { color: #6c6064; }
+.bn-r { display: grid; gap: 8px; justify-items: end; } .bn-r .pk-w { width: 220px; } @media (max-width: 1400px) { .banner .b2 span { letter-spacing: .08em; font-size: .37em; } } @media (max-width: 720px) { .bn-r { width: 100%; justify-items: stretch; } .bn-r .pk-w { width: 100%; } }
 
 
 header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
@@ -437,17 +438,12 @@ tr.past td { color: var(--muted); }
 .dl { font-weight: 600; white-space: nowrap; } .dl.up { color: var(--good); } .dl.dn { color: var(--red-ink); }
 .lg-form td, .lg-watch td { white-space: nowrap; } .lgt.lg-form thead tr th, .lgt.lg-watch thead tr th { top: 0; }
 .lg-filt { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 12px 0 4px; font-size: 13px; color: var(--muted); } .lg-filt label { display: inline-flex; gap: 6px; align-items: center; }
-.lg-filt select, .cmp-pick input { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+.lg-filt select { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
 .up-day { font: 700 20px var(--display); margin: 26px 0 8px; } .up-list { border-top: 1px solid var(--line); }
 .up-g { display: grid; grid-template-columns: 112px 1fr auto; gap: 14px; align-items: center; padding: 11px 4px; border-bottom: 1px solid var(--line); } .up-g.both { background: #fff8e6; }
 .up-t { font-weight: 600; } .up-t small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); } .up-m > div { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 2px 0; } .up-m b { font-weight: 600; min-width: 190px; }
 .up-p { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 99px; padding: 2px 10px 2px 3px; font: 500 12.5px var(--body); cursor: pointer; } .up-p:hover { border-color: var(--red); }
-.cmp-pick { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; } .cmp-pick input { flex: 1 1 220px; min-width: 0; }
-table.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 520px; } .cmp th, .cmp td { padding: 8px 12px; text-align: center; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
-.cmp th b { display: block; font: 700 20px var(--display); margin-top: 6px; } .cmp th small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); } .cmp th[data-p] { cursor: pointer; } .cmp th .lg-av { margin: 0 auto; }
-.cmp td:first-child, .cmp th:first-child { text-align: left; width: 190px; color: var(--muted); font-size: 13px; } .cmp td.best { font-weight: 700; color: var(--red-ink); } .cmp .pb { width: calc(100% - 40px); vertical-align: middle; } .cmp td > b { display: inline-block; width: 32px; }
-.cmp .cut td { text-align: left; font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding-top: 20px; }
-@media (max-width: 640px) { .up-g { grid-template-columns: 74px 1fr; } .up-g .lg-badge { grid-column: 2; justify-self: start; } .up-m b { min-width: 100%; } .pct { grid-template-columns: 124px 44px 1fr 24px; } .cmp td:first-child, .cmp th:first-child { width: 104px; } }
+@media (max-width: 640px) { .up-g { grid-template-columns: 74px 1fr; } .up-g .lg-badge { grid-column: 2; justify-self: start; } .up-m b { min-width: 100%; } .pct { grid-template-columns: 124px 44px 1fr 24px; } }
 .lgt td.unsure { color: #a0969a; font-style: italic; }
 .dp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; margin-top: 8px; } .dp h3 { font: 700 24px var(--display); margin: 0; display: flex; justify-content: space-between; border-bottom: 3px solid var(--red); padding-bottom: 4px; } .dp h3 span { color: var(--muted); font-size: 17px; align-self: end; } .dp section > p { font-size: 12px; color: var(--muted); margin: 5px 0 4px; }
 .dp-pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); margin: 4px 0 16px; } .dp-pick > span:last-child { margin-left: 8px; } .dp-key { display: inline-block; width: 4px; height: 14px; background: var(--red); border-radius: 2px; vertical-align: -2px; margin-right: 4px; }
@@ -461,6 +457,32 @@ table.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; min-wid
 .pt { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; align-items: start; } .pt > section { border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 10px; padding: 13px 15px; } .pt h4 { font: 700 20px/1.15 var(--display); margin: 0; } .pt section > p { font-size: 12px; color: var(--muted); margin: 3px 0 8px; } .pt h5 { font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 12px 0 3px; }
 .pt-w { display: flex; flex-wrap: wrap; gap: 5px; } .pt-w span { background: #fbe9ec; color: var(--red-ink); border-radius: 99px; padding: 2px 9px; font-size: 12px; font-weight: 600; } .pt ul { list-style: none; margin: 0; padding: 0; } .pt li { display: grid; grid-template-columns: 50px 1fr auto; gap: 8px; font-size: 13px; padding: 5px 4px; border-bottom: 1px solid var(--line); } .pt li.both { background: #fff8e6; } .pt li small { display: block; font-size: 11px; color: var(--warn); } .pt li > span:first-child, .pt li i { color: var(--muted); font-style: normal; } .pt li b.W { color: var(--good); } .pt li b.L { color: var(--red-ink); } .pt a { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--red-ink); }
 @media (max-width: 900px) { .dp { grid-template-columns: 1fr; } }
+
+/* player search box */
+.pk-w { position: relative; } .pk-w input { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid #cbbfc1; border-radius: 10px; padding: 9px 12px; }
+.pk { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 4px); min-width: 260px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(40,10,16,.18); padding: 5px; text-align: left; } .pk > p { margin: 0; padding: 10px; color: var(--muted); }
+.pk-o { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; cursor: pointer; } .pk-o[aria-selected="true"], .pk-o:hover { background: #fbe9ec; } .pk-o b, .pk-o small { display: block; } .pk-o b { font-weight: 600; font-size: 14px; } .pk-o small { color: var(--muted); font-size: 12px; }
+@media (min-width: 721px) { .bn-r .pk { left: auto; width: 300px; } }
+/* compare */
+.mk { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #d80621; margin-right: 7px; flex: none; } .mk.m1 { background: #1f4e9c; border-radius: 2px; } .mk.m2 { background: #a86400; border-radius: 1px; transform: rotate(45deg) scale(.86); }
+.t0, .cp.c0 { --c: #d80621; } .t1, .cp.c1 { --c: #1f4e9c; } .t2, .cp.c2 { --c: #a86400; }
+.cp-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0 8px; } .cp { position: relative; border: 1px solid var(--line); border-top: 4px solid var(--c, var(--line)); border-radius: 12px; background: #fff; }
+.cp-who { display: flex; gap: 16px; align-items: center; width: 100%; height: 100%; text-align: left; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 16px 40px 16px 16px; } .cp-who > span:last-child { min-width: 0; } .cp-who b { display: block; font: 700 22px/1.15 var(--display); } .cp-who:hover b { text-decoration: underline; } .cp-who small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; } .cp-who .lg-av.lg { width: 68px; height: 68px; }
+.cp-x { position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; } .cp-x:hover { background: #f6eeef; color: var(--ink); }
+.cp-add { border: 1px dashed #cbbfc1; padding: 14px 16px; } .cp-add label { display: block; font-weight: 600; margin-bottom: 8px; } .cp-add p { margin: 12px 0 6px; font-size: 12.5px; color: var(--muted); } .cp-s { display: flex; flex-wrap: wrap; gap: 6px; } .cp-s .chip { font-size: 12px; padding: 4px 10px; }
+.cp-sets h3 { font: 700 20px var(--display); margin: 26px 0 10px; } .cp-sets > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .cp-sets button { display: flex; align-items: center; gap: 14px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; color: inherit; cursor: pointer; } .cp-sets button:hover { border-color: var(--red); } .cp-sets b, .cp-sets small { display: block; } .cp-sets small { color: var(--muted); font-size: 12.5px; } .cp-f { display: flex; } .cp-f .lg-av + .lg-av { margin-left: -9px; } .cp-f .lg-av { box-shadow: 0 0 0 2px #fff; } .cp-sets .lg-av b { display: inline; }
+.cq-k { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 13px; color: var(--muted); margin-bottom: 10px; } .cq-k b { color: var(--ink); } .cq-r { display: grid; grid-template-columns: 200px minmax(0, 1fr) 130px; gap: 18px; align-items: center; padding: 4px 0; border-top: 1px solid #f3ebec; font-size: 13.5px; }
+.cq-t { position: relative; height: 34px; margin: 0 8px; background: linear-gradient(90deg, transparent calc(50% - .5px), #cfc3c5 0, #cfc3c5 calc(50% + .5px), transparent 0), linear-gradient(#efe6e7, #efe6e7) 0 50% / 100% 2px no-repeat; } .cq-t .mk { position: absolute; margin: -7px 0 0 -7px; width: 14px; height: 14px; box-shadow: 0 0 0 2px #fff; }
+.cq-v { display: flex; } .cq-v b { flex: 1; text-align: right; color: var(--c); font-size: 14px; } .cq-a { border: 0; } .cq-a div { display: flex; justify-content: space-between; } .cq-a i { font-style: normal; font-size: 11.5px; color: var(--muted); }
+table.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; } .cmp th, .cmp td { padding: 7px 14px 7px 0; text-align: left; font-weight: 400; } .cmp thead th { font: 700 18px/1.15 var(--display); padding-bottom: 6px; overflow-wrap: anywhere; } .cmp tr > :first-child { width: 200px; } .cmp tbody th { font: 400 13.5px var(--body); letter-spacing: 0; text-transform: none; color: var(--ink); } .cmp thead th { color: var(--ink); letter-spacing: 0; text-transform: none; } .cmp tbody tr:not(.cut) { border-top: 1px solid #f3ebec; } .cmp .cut th { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 18px; }
+.cmp td b { display: inline-block; width: 46px; font-weight: 500; } .cmp td.best b { font-weight: 800; } .cb { display: inline-block; width: calc(100% - 54px); height: 7px; vertical-align: 1px; } .cb i { display: block; height: 100%; border-radius: 0 4px 4px 0; opacity: .38; background: #d80621; } .cb .b1 { background: #1f4e9c; } .cb .b2 { background: #a86400; } .cmp td.best .cb i { opacity: 1; }
+.cp-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } .cp-g.n1 { grid-template-columns: minmax(0, 560px); } .cp-g.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1100px; } .cp-g h4 { font: 700 17px var(--display); margin: 0 0 8px; }
+.to-cmp { margin-top: 10px; font: 600 12.5px var(--body); color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.5); border-radius: 99px; padding: 5px 14px; cursor: pointer; } .to-cmp:hover { background: rgba(255,255,255,.26); }
+.lg-strip .lc { min-width: 0; padding-left: 14px; padding-right: 14px; background: #fbf6f7; }
+.csv { font: 500 12px var(--body); color: var(--red-ink); background: none; border: 0; padding: 4px 0; cursor: pointer; white-space: nowrap; } .csv:hover { text-decoration: underline; }
+@media (max-width: 760px) { .cp-top, .cp-sets > div, .cp-g, .cp-g.n2 { grid-template-columns: minmax(0, 1fr); } .cp-top { gap: 8px; } .cp-who { padding: 10px 40px 10px 12px; gap: 12px; } .cp-who .lg-av.lg { width: 50px; height: 50px; } .cp-who b { font-size: 19px; }
+  .cq-r { grid-template-columns: minmax(0, 1fr) 108px; gap: 0 10px; padding: 7px 0 2px; } .cq-r > .cq-t, .cq-a > div:nth-child(2) { grid-column: 1 / -1; } .cq-r > .cq-v { grid-row: 1; grid-column: 2; } .cq-t { height: 30px; }
+  .cmp tr > :first-child { width: 88px; } .cmp th, .cmp td { padding-right: 8px; } .cmp tbody th { font-size: 12.5px; } .cmp thead th { font-size: 15px; } .cb { display: block; width: 100%; height: 5px; margin-top: 3px; } }
 </style>
 </head>
 <body>
@@ -468,8 +490,8 @@ table.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; min-wid
 <header class="banner">
   <div class="banner-in">
     <img src="/*__CB_LOGO__*/" alt="Canada Basketball">
-    <div class="bt"><div class="b1">Canada Basketball</div><h1 class="b2">Canadians Tracker<span>Canadian men · NBA · G League · D-I · U SPORTS · overseas · 2026-27</span></h1></div>
-    <div class="meta" id="meta"></div>
+    <div class="bt"><div class="b1">Canada Basketball</div><h1 class="b2">Canadians Tracker<span>Canadian men · NBA · G League · D‑I · U SPORTS · overseas · 2026-27</span></h1></div>
+    <div class="bn-r"><div class="pk-w"><input type="search" id="gq" placeholder="Find a player" aria-label="Find a player"></div><div class="meta" id="meta"></div></div>
   </div>
 </header>
 <nav class="sitetabs" id="sitetabs" aria-label="Sections"><div class="sitetabs-in"><div class="sitetabs-tabs">
@@ -814,9 +836,9 @@ function summarize(games) {
   return { gp: n, mpg: sum("min") / n, ppg: sum("pts") / n, rpg: sum("reb") / n, apg: sum("ast") / n, spg: sum("stl") / n, bpg: sum("blk") / n, tpg: sum("tov") / n,
     fg: pct("fgm", "fga"), tp: pct("tpm", "tpa"), tpa: sum("tpa") / n, ft: pct("ftm", "fta"), ts: tsa ? 100 * sum("pts") / (2 * tsa) : null };
 }
-function barsSVG(games, avg) {
+function barsSVG(games, avg, most = 0) {
   const gs = games.slice().reverse(), W = 560, H = 150, pl = 24, pb = 18, pt = 6;
-  const max = Math.max(10, ...gs.map(g => g.pts)), step = Math.ceil(max / 3 / 5) * 5, top = step * Math.ceil(max / step);
+  const max = Math.max(10, most, ...gs.map(g => g.pts)), step = Math.ceil(max / 3 / 5) * 5, top = step * Math.ceil(max / step);
   const y = v => pt + (H - pt - pb) * (1 - v / top), bw = (W - pl) / Math.max(gs.length, 15);
   let grid = "";
   for (let v = 0; v <= top; v += step) grid += `<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl - 5}" y="${y(v) + 3}" text-anchor="end">${v}</text>`;
@@ -845,7 +867,7 @@ function openPlayer(p, skey) {
   cur = p;
   const head = (sub, kick) => `<div class="dhead">${photoBlock(p, false)}
       <div class="info"><div class="kick"><span>${kick}</span><span class="pill ${p.st.cls}">${p.st.text}</span></div>
-      <h2 id="dname">${esc(p.name)}${starBtn(p)}</h2><div class="sub">${sub}</div>${ntOf(p).length ? `<div class="dp-tags">${ntTags(p, true)}</div>` : ""}</div>
+      <h2 id="dname">${esc(p.name)}${starBtn(p)}</h2><div class="sub">${sub}</div>${ntOf(p).length ? `<div class="dp-tags">${ntTags(p, true)}</div>` : ""}${p.covered ? `<button class="to-cmp" data-tocmp>Compare</button>` : ""}</div>
       <button class="close" aria-label="Close" data-close autofocus>×</button></div>`;
   if (!p.covered) {
     dlg.innerHTML = head(esc(p.manual_team || "Team not listed"), "Canada") + `<div class="dbody">${measurables(p)}${(p.career || []).length ? `<section><h3>Earlier seasons</h3><div class="tblwrap"><table><thead><tr><th>Season</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TOV</th><th>FG%</th><th>3P%</th><th>3PA</th><th>FT%</th><th>TS%</th></tr></thead><tbody>${careerRows(p)}</tbody></table></div></section>` : ""}<p class="note">No games found for this player yet in the leagues covered here.</p></div>`;
@@ -902,10 +924,11 @@ function openPlayer(p, skey) {
 }
 function closePlayer() { const d = $("#dlg"); if (d.open) d.close(); }
 $("#dlg").addEventListener("close", () => { cur = null; hideTip();
-  const back = DATA.site === "canadians" ? "#" + lgTab : "#watch";  // back to the tab the pop-up opened over
+  const back = DATA.site !== "canadians" ? "#watch" : lgTab === "compare" ? cmpHash() : "#" + lgTab;  // back to the tab the pop-up opened over
   if (location.hash !== back) history.replaceState(null, "", back); });
 $("#dlg").addEventListener("click", e => {
   if (e.target === e.currentTarget || e.target.closest("[data-close]")) return closePlayer();
+  if (e.target.closest("[data-tocmp]") && cur) { if (CMP.length === 3) CMP = []; cmpAdd(cur); location.hash = cmpHash(); return; }
   const sb = e.target.closest("[data-season]"); if (sb && cur) openPlayer(cur, sb.dataset.season);
 });
 
@@ -1092,7 +1115,7 @@ function boards(rows, label, minGp, cls = "") {
   const ts = by("ts").filter(x => x.fga >= 5 * x.gp);
   return `<div class="lg-boards ${cls}">${board(`Points ${label}`, by("pts"), "pts", 1, "PPG")}${board(`Rebounds ${label}`, by("reb"), "reb", 1, "RPG")}${board(`Assists ${label}`, by("ast"), "ast", 1, "APG")}${board(`True shooting ${label}`, ts, "ts", 1, "TS%")}</div>`;
 }
-const section = (title, note, html) => `<div class="lg-sec"><h3>${title}</h3>${note ? `<span>${note}</span>` : ""}</div>${html}`;
+const section = (title, note, html) => `<div class="lg-sec"><h3>${title}</h3>${note ? `<span>${note}</span>` : ""}${/^<div class="lg-scroll"><table class="lgt/.test(html) ? `<button class="csv">Download CSV</button>` : ""}</div>${html}`;
 
 /* ---- Yesterday tab: every league's games from the day before the build, same list as the daily email ---- */
 function renderYesterday() {
@@ -1102,7 +1125,7 @@ function renderYesterday() {
   const by = t => list.filter(r => r.tab === t).length;
   const strip = `<div class="lg-strip"><div><b>${list.length}</b><span>games</span></div><div><b>${n}</b><span>players</span></div>
     <div><b>${list.filter(r => r.wl === "W").length}-${list.filter(r => r.wl === "L").length}</b><span>team record</span></div>
-    <div><b>${LG_ORDER.map(by).join(" · ")}</b><span>${LG_ORDER.map(t => t === "international" ? "Intl" : TABS[t]).join(" · ")}</span></div></div>`;
+    ${LG_ORDER.filter(by).map(t => `<div class="lc"><b>${by(t)}</b><span>${t === "international" ? "Intl" : TABS[t]}</span></div>`).join("")}</div>`;
   const best = [...list].sort((a, b) => b.gs - a.gs)[0];  // best Hollinger game score, as for the weekly card
   const body = list.length
     ? `<div class="lg-solo">${hero(best, "Daily top performer")}</div><p class="lg-lead">${list.length} game${list.length === 1 ? "" : "s"} yesterday. Top scorer: <b>${esc(top.name)}</b>, ${top.pts} pts (${esc(top.comp)}).</p>`
@@ -1138,7 +1161,7 @@ function renderAll() {
     && (!q || [r.name, r.team, r.comp, r.home].some(v => v.toLowerCase().includes(q))));
   const by = t => all.filter(r => r.tab === t).length;
   const strip = `<div class="lg-strip"><div><b>${all.length}</b><span>players</span></div><div><b>${all.filter(r => r.gp).length}</b><span>with games this season</span></div>
-    <div><b>${LG_ORDER.map(by).join(" · ")}</b><span>${LG_ORDER.map(t => t === "international" ? "Intl" : TABS[t]).join(" · ")}</span></div></div>`;
+    ${LG_ORDER.filter(by).map(t => `<div class="lc"><b>${by(t)}</b><span>${t === "international" ? "Intl" : TABS[t]}</span></div>`).join("")}</div>`;
   const chips = [["", "All"], ...LG_ORDER.map(t => [t, TABS[t]]), ["none", "No games yet"]];
   const nav = `<div class="lg-nav"><div class="lg-sub" role="group" aria-label="Group">${chips.map(([k, t]) => `<button class="chip" data-agrp="${k}" aria-pressed="${k === allGrp}">${t}<span class="ct num">${k === "none" ? all.filter(r => !r.gp).length : k ? by(k) : all.length}</span></button>`).join("")}</div>
     <input id="allq" type="search" placeholder="Search player, team, league or hometown" value="${esc(allQ)}" aria-label="Search players"></div>
@@ -1290,23 +1313,95 @@ function renderWatch() {
     <p class="note lg-foot">Form is game score over the last 5 games against the rest of his season.</p>`;
 }
 
+/* ---- Player search box: used in the header and on Compare ---- */
+const plain = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/ø/g, "o").replace(/[^a-z0-9 ]+/g, " ");
+const teamOf = p => p.covered ? p.seasons[0].short || p.seasons[0].team : (p.manual_team || "").replace(/ \(.*$/, "");
+const PIDX = P.map(p => ({ p, n: plain(p.name), t: plain(teamOf(p) + " " + (p.covered ? p.seasons[0].team + " " + p.seasons[0].league : "")) }));
+function findPlayers(q, ok) {
+  const w = plain(q).split(" ").filter(Boolean); if (!w.length) return [];
+  return PIDX.filter(x => ok(x.p) && w.every(v => x.n.includes(v) || x.t.includes(v)))
+    .map(x => { const s = x.n.split(" "); return { p: x.p, s: w.reduce((a, v) => a + (s.some(y => y.startsWith(v)) ? 0 : x.n.includes(v) ? 2 : 4), 0) + ({ pro: 0, ncaa: .5 }[levelOf(x.p)] ?? 1) }; })
+    .sort((a, b) => a.s - b.s || a.p.name.localeCompare(b.p.name)).slice(0, 8).map(x => x.p);
+}
+function picker(inp, ok, pick) {
+  const box = document.createElement("div"), id = inp.id + "-list"; box.className = "pk"; box.id = id; box.setAttribute("role", "listbox"); box.hidden = true; inp.after(box);
+  Object.entries({ role: "combobox", "aria-controls": id, "aria-expanded": "false", "aria-autocomplete": "list", autocomplete: "off" }).forEach(([k, v]) => inp.setAttribute(k, v));
+  let list = [], at = 0;
+  const draw = () => { const on = !!inp.value.trim(); list = on ? findPlayers(inp.value, ok) : []; at = Math.min(at, Math.max(0, list.length - 1)); box.hidden = !on; inp.setAttribute("aria-expanded", on);
+    box.innerHTML = list.map((p, i) => `<div class="pk-o" role="option" id="${id}-${i}" data-i="${i}" aria-selected="${i === at}">${avatar(p, "sm")}<span><b>${esc(p.name)}</b><small>${esc([teamOf(p), p.covered ? p.seasons[0].league : "No games yet"].filter(Boolean).join(" · "))}</small></span></div>`).join("") || `<p>No player found</p>`;
+    if (list.length) inp.setAttribute("aria-activedescendant", `${id}-${at}`); else inp.removeAttribute("aria-activedescendant"); };
+  const go = i => { const p = list[i]; if (!p) return; inp.value = ""; draw(); pick(p); };
+  inp.addEventListener("input", () => { at = 0; draw(); }); inp.addEventListener("focus", draw); inp.addEventListener("blur", () => { box.hidden = true; inp.setAttribute("aria-expanded", "false"); });
+  inp.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (list.length) { at = (at + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length; draw(); } }
+    else if (e.key === "Enter") { e.preventDefault(); go(at); } else if (e.key === "Escape") { inp.value = ""; draw(); } });
+  box.addEventListener("mousedown", e => { e.preventDefault(); const o = e.target.closest("[data-i]"); if (o) go(+o.dataset.i); });
+}
+
 /* ---- Compare: up to three players ---- */
-let CMP = ["", "", ""];
-const cmpLabel = p => `${p.name} (${p.covered ? p.seasons[0].short || p.seasons[0].team : p.manual_team || p.level})`;
+let CMP = [], cmpPer = "game";
+const cmpHash = () => "#compare" + (CMP.length ? "=" + CMP.join(",") : "");
+const cmpAdd = p => { if (!CMP.includes(p.slug)) CMP = [...CMP.slice(0, 2), p.slug]; };
+const roleP = p => roleOf({ pos: p.pos, hin: p.ht });
+// percentiles belong to one league: for a player in two, use the first of his leagues that has them
+const cmpPct = p => [p.seasons[0], ...p.seasons.filter(s => (p.seasons[0].parts || []).includes(s.key))].find(s => s.pct) || null;
+function cmpSimilar(p) {  // same level and role, closest percentile profile
+  const a = cmpPct(p); if (!a) return [];
+  return P.filter(x => x.covered && !CMP.includes(x.slug) && levelOf(x) === levelOf(p) && roleP(x) === roleP(p) && isCurrent(x.seasons[0].key)).map(x => { const b = cmpPct(x); if (!b) return null;
+    const k = DATA.metrics.map(m => m[0]).filter(k => a.pct.m[k] && b.pct.m[k]); return k.length < 8 ? null : { x, d: k.reduce((s, m) => s + Math.abs(a.pct.m[m][1] - b.pct.m[m][1]), 0) / k.length }; })
+    .filter(Boolean).sort((m, n) => m.d - n.d).slice(0, 4).map(m => m.x);
+}
+function cmpSets() {
+  const pool = (((DATA.groups || {})["Senior pool"] || {}).ids || []).map(i => P[i]).filter(p => p && p.covered && levelOf(p) === "pro"), nba = p => /^NBA/.test(p.seasons[0].key), m = p => p.seasons[0].mpg || 0;
+  const col = P.filter(p => p.covered && levelOf(p) === "ncaa" && isCurrent(p.seasons[0].key) && p.seasons[0].gp >= 5);
+  return [...["guards", "wings", "bigs"].map((t, i) => [`Senior ${t}`, pool.filter(p => roleP(p) === i).sort((a, b) => nba(b) - nba(a) || m(b) - m(a))]),
+    ...["guards", "wings", "bigs"].map((t, i) => [`Top-scoring NCAA ${t}`, col.filter(p => roleP(p) === i).sort((a, b) => b.seasons[0].ppg - a.seasons[0].ppg)])].map(([t, l]) => [t, l.slice(0, 3)]).filter(x => x[1].length > 1);
+}
 function renderCompare() {
-  const ps = CMP.map(s => P.find(p => p.slug === s)), on = ps.filter(Boolean);
-  const rows = [["Age", p => ageOf(p), 1, 0], ["Height", p => p.ht, 1, 0, ftIn], ["Weight", p => p.wt, 0, 0], ["Wingspan", p => p.combine && p.combine.ws ? +p.combine.ws : null, 1, 0, ftIn], ...[["GP", "gp", 0], ["MIN", "mpg"], ["PTS", "ppg"], ["REB", "rpg"], ["AST", "apg"], ["STL", "spg"], ["BLK", "bpg"], ["TOV", "tpg"], ["FG%", "fg"], ["3P%", "tp"], ["3PA", "tpa"], ["FT%", "ft"], ["TS%", "ts"]].map(([t, k, d = 1]) => [t, p => p.covered ? p.seasons[0][k] : null, d, k === "tpg" ? -1 : ["gp", "mpg"].includes(k) ? 0 : 1])];
-  const pctOf = p => p && p.covered ? (p.seasons[0].pct || (p.seasons.find(s => (p.seasons[0].parts || []).includes(s.key) && s.pct) || {}).pct) : null;
-  const leagues = new Set(on.map(p => p.covered ? p.seasons[0].league : ""));
-  $("#league").innerHTML = `<div class="lg-head"><h2>Compare<small>Up to three players, this season</small></h2></div>
-    <datalist id="cmpl">${P.filter(p => p.covered).map(p => `<option value="${esc(cmpLabel(p))}">`).join("")}</datalist>
-    <div class="cmp-pick">${CMP.map((s, i) => `<input type="search" list="cmpl" data-cmp="${i}" placeholder="Player ${i + 1}" aria-label="Player ${i + 1}" value="${ps[i] ? esc(cmpLabel(ps[i])) : ""}">`).join("")}</div>
-    ${on.length ? `<div class="lg-scroll"><table class="cmp"><thead><tr><th></th>${on.map(p => `<th data-p="${p.slug}">${avatar(p, "lg")}<b>${esc(p.name)}</b><small>${esc(p.covered ? p.seasons[0].team + " · " + p.seasons[0].league : "")}</small></th>`).join("")}</tr></thead><tbody>
-      ${rows.map(([t, f, d, hi, show]) => { const v = on.map(f), num = v.filter(x => x != null), best = hi && on.length > 1 && num.length > 1 ? (hi > 0 ? Math.max(...num) : Math.min(...num)) : null;
-        return num.length ? `<tr><td>${t}</td>${v.map(x => `<td class="${x != null && x === best ? "best" : ""}">${x == null ? "–" : show ? show(x) : fmt(x, d)}</td>`).join("")}</tr>` : ""; }).join("")}
-      ${on.some(pctOf) ? `<tr class="cut"><td colspan="${on.length + 1}">Percentile in his own league, per 36 minutes</td></tr>` + DATA.metrics.map(([k, t]) => `<tr><td>${t}</td>${on.map(p => { const c = pctOf(p), x = c && c.m[k]; return `<td>${x ? `<span class="pb"><i style="width:${x[1]}%"></i></span><b class="num">${x[1]}</b>` : "–"}</td>`; }).join("")}</tr>`).join("") : ""}
-    </tbody></table></div>${leagues.size > 1 ? `<p class="note lg-foot">These players are in different leagues, and the leagues are not equally strong. Percentiles show how each one stands in his own league, not who is better.</p>` : ""}`
-    : `<p class="lg-empty">Start typing a name above.</p>`}`;
+  const on = CMP.map(s => P.find(p => p.slug === s)).filter(p => p && p.covered); CMP = on.map(p => p.slug);
+  if (!$("#dlg").open && location.hash !== cmpHash()) history.replaceState(null, "", cmpHash());
+  const last = p => p.name.split(" ").slice(1).join(" ") || p.name, S = p => p.seasons[0], mk = i => `<i class="mk m${i}"></i>`;
+  const head = on.map((p, i) => `<section class="cp c${i}"><button class="cp-x" data-cmpx="${p.slug}" aria-label="Remove ${esc(p.name)}">×</button>
+      <button class="cp-who" data-p="${p.slug}">${avatar({ ...p, logo: S(p).logo }, "lg", true)}<span><b>${mk(i)}${esc(p.name)}</b><small>${esc(teamOf(p))} · ${esc(S(p).league)}</small>
+      <small>${[{ G: "Guard", F: "Forward", C: "Centre" }[p.pos] || p.pos, p.ht ? ftIn(p.ht) : "", p.wt ? p.wt + " lb" : "", ageOf(p) ? "age " + Math.floor(ageOf(p)) : p.cls].filter(Boolean).map(esc).join(" · ")}</small>${ntOf(p).length ? `<span class="dp-tags">${ntTags(p)}</span>` : ""}</span></button></section>`).join("");
+  const sim = on.length && on.length < 3 ? cmpSimilar(on[on.length - 1]) : [];
+  const add = on.length < 3 ? `<section class="cp cp-add"><label for="cmpq">${on.length ? "Add another player" : "Choose a player"}</label><div class="pk-w"><input type="search" id="cmpq" placeholder="Type a name or team"></div>
+      ${sim.length ? `<p>Similar to ${esc(last(on[on.length - 1]))}</p><div class="cp-s">${sim.map(p => `<button class="chip" data-cmpadd="${p.slug}" title="${esc(teamOf(p) + " · " + S(p).league)}">${esc(p.name)}</button>`).join("")}</div>` : ""}</section>` : "";
+  const start = on.length ? "" : `<div class="cp-sets"><h3>Or start with</h3><div>${cmpSets().map(([t, l]) => `<button data-cmpset="${l.map(p => p.slug).join(",")}"><span class="cp-f">${l.map(p => avatar(p, "sm")).join("")}</span><span><b>${t}</b><small>${l.map(p => esc(last(p))).join(", ")}</small></span></button>`).join("")}</div></div>`;
+  let body = "";
+  if (on.length) {
+    const pc = on.map(cmpPct), leagues = new Set(on.map(p => S(p).league)), k36 = cmpPer === "36";
+    const mets = DATA.metrics.filter(([k]) => pc.some(c => c && c.pct.m[k]));
+    const strip = mets.length ? section("Against his own league", "Percentile, 0 to 100 · per 36 minutes", `<div class="cq"><div class="cq-k">${on.map((p, i) => `<span>${mk(i)}<b>${esc(last(p))}</b> ${pc[i] ? `vs ${pc[i].pct.n} regulars, ${esc(pc[i].league)}` : "not enough minutes yet"}</span>`).join("")}</div>
+      ${mets.map(([k, t]) => `<div class="cq-r"><span>${t}</span><div class="cq-t" role="img" aria-label="${esc(on.map((p, i) => `${p.name}: ${pc[i] && pc[i].pct.m[k] ? pc[i].pct.m[k][1] : "no data"}`).join(", "))}">${on.map((p, i) => pc[i] && pc[i].pct.m[k] ? `<i class="mk m${i}" style="left:${pc[i].pct.m[k][1]}%;top:${50 + (i - (on.length - 1) / 2) * 24}%"></i>` : "").join("")}</div><div class="cq-v num">${on.map((p, i) => `<b class="t${i}">${pc[i] && pc[i].pct.m[k] ? pc[i].pct.m[k][1] : "–"}</b>`).join("")}</div></div>`).join("")}
+      <div class="cq-r cq-a"><span></span><div><i>Lowest</i><i>Middle of the league</i><i>Highest</i></div><div></div></div></div>
+      ${leagues.size > 1 ? `<p class="note lg-foot">These leagues are not equally strong. This shows where each player stands in his own league, not who is better.</p>` : ""}`) : "";
+    const per = k => p => S(p)[k] == null ? null : k36 ? (S(p).mpg ? S(p)[k] * 36 / S(p).mpg : null) : S(p)[k];
+    const groups = [["Playing time", [["Games", p => S(p).gp, 0, 0], ["Minutes", p => S(p).mpg, 1, 0]]],
+      [k36 ? "Per 36 minutes" : "Per game", [["Points", "ppg"], ["Rebounds", "rpg"], ["Assists", "apg"], ["Steals", "spg"], ["Blocks", "bpg"], ["Turnovers", "tpg", -1], ["3-pt attempts", "tpa", 0]].map(([t, k, hi = 1]) => [t, per(k), 1, hi])],
+      ["Shooting", [["FG%", "fg"], ["3P%", "tp"], ["FT%", "ft"], ["True shooting", "ts"]].map(([t, k]) => [t, p => S(p)[k], 1, 1])]];
+    const cell = (v, d, hi, all, i) => { const n = all.filter(x => x != null), top = Math.max(...n, 0), best = hi && n.length > 1 && v != null && v === (hi > 0 ? Math.max(...n) : Math.min(...n)) && new Set(n).size > 1;
+      return `<td class="${best ? "best" : ""}"><b class="num">${v == null ? "–" : fmt(v, d)}</b>${on.length > 1 ? `<span class="cb"><i class="b${i}" style="width:${v != null && top ? 100 * v / top : 0}%"></i></span>` : ""}</td>`; };
+    const table = `<div class="lg-sec"><h3>By the numbers</h3><div class="lg-sub" role="group" aria-label="Rate">${[["game", "Per game"], ["36", "Per 36 min"]].map(([k, t]) => `<button class="chip" data-cmpper="${k}" aria-pressed="${k === cmpPer}">${t}</button>`).join("")}</div></div>
+      <table class="cmp"><thead><tr><th></th>${on.map((p, i) => `<th>${mk(i)}${esc(last(p))}</th>`).join("")}</tr></thead>${groups.map(([g, rows]) => `<tbody><tr class="cut"><th colspan="${on.length + 1}" scope="rowgroup">${g}</th></tr>${rows.map(([t, f, d, hi]) => { const v = on.map(f).map(x => x == null ? null : +x.toFixed(d)); return `<tr><th scope="row">${t}</th>${v.map((x, i) => cell(x, d, hi, v, i)).join("")}</tr>`; }).join("")}</tbody>`).join("")}</table>`;
+    const cols = f => `<div class="cp-g n${on.length}">${on.map((p, i) => `<section><h4>${mk(i)}${esc(p.name)}</h4>${f(p)}</section>`).join("")}</div>`;
+    const bars = section("Last 10 games", "Points in each game, oldest to newest · same scale", cols(p => { const most = Math.max(...on.flatMap(x => gamesFor(x, S(x)).slice(0, 10).map(y => y.pts))); const g = gamesFor(p, S(p)).slice(0, 10); return g.length ? `<div class="bars">${barsSVG(g, S(p).ppg, most)}</div>` : `<p class="note">No games yet.</p>`; }));
+    const shotsOf = p => p.shots[S(p).key] || [];
+    const shots = on.some(p => shotsOf(p).length) ? section("Shot charts", "Bigger hex = more attempts · red = above average", cols(p => shotsOf(p).length ? courtSVG(shotsOf(p), { r: 1.4, maxY: 30, line: lineOf(S(p).key) }) : `<p class="note">His league doesn't publish shot locations.</p>`)) : "";
+    body = strip + table + bars + shots;
+  }
+  $("#league").innerHTML = `<div class="lg-head"><h2>Compare<small>Up to three players, this season</small></h2>${on.length ? `<div class="lg-sub"><button class="chip" data-cmpcopy>Copy link</button><button class="chip" data-cmpclear>Start over</button></div>` : ""}</div>
+    <div class="cp-top">${head}${add}</div>${start}${body}`;
+  const q = $("#cmpq"); if (q) picker(q, p => p.covered && !CMP.includes(p.slug), p => { cmpAdd(p); renderCompare(); const n = $("#cmpq"); if (n && matchMedia("(hover: hover)").matches) n.focus(); });
+}
+
+/* ---- Download any table as a spreadsheet (CSV) ---- */
+function tableCSV(tb) {
+  const hr = [...tb.tHead.rows], names = [...hr[hr.length - 1].cells].map(c => c.textContent.trim());
+  if (hr.length > 1) { let i = 0; [...hr[0].cells].forEach(c => { const g = c.textContent.trim(); for (let k = 0; k < c.colSpan; k++, i++) if (/^(FG|2PT|3PT|FT)$/.test(g)) names[i] = `${g} ${names[i]}`; }); }
+  const txt = td => { const c = td.cloneNode(true); c.querySelectorAll(".star,.lg-av").forEach(x => x.remove()); c.querySelectorAll(".nt").forEach(x => x.after(" "));
+    const s = c.textContent.replace(/\s+/g, " ").trim(); return s === "–" ? "" : s.replace(/^▲\s*/, "").replace(/^▼\s*/, "-"); };
+  const q = s => /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  return [names, ...[...tb.tBodies].flatMap(b => [...b.rows]).filter(r => r.cells.length === names.length).map(r => [...r.cells].map(txt))].map(r => r.map(q).join(",")).join("\r\n");
 }
 
 function renderLeague() {
@@ -1353,6 +1448,14 @@ function renderLeague() {
     <p class="note lg-foot">Click any player for his full player view. Top performer = highest game score (GmSc, Hollinger: one number for a whole box score; about 10 is solid, 20+ is excellent). True shooting leaders need 5+ shots a game.</p>`;
 }
 $("#league").addEventListener("click", e => {
+  const cs = e.target.closest(".csv"); if (cs) { const tb = $("table", cs.closest(".lg-sec").nextElementSibling), a = document.createElement("a"), h = $("#league h2").childNodes[0].textContent + " " + $("h3", cs.closest(".lg-sec")).textContent;
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + tableCSV(tb)], { type: "text/csv" })); a.download = slug(h) + "-" + DATA.built + ".csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return; }
+  const cx = e.target.closest("[data-cmpx]"); if (cx) { CMP = CMP.filter(s => s !== cx.dataset.cmpx); return renderCompare(); }
+  const ca = e.target.closest("[data-cmpadd]"); if (ca) { cmpAdd(P.find(p => p.slug === ca.dataset.cmpadd)); return renderCompare(); }
+  const ct = e.target.closest("[data-cmpset]"); if (ct) { CMP = ct.dataset.cmpset.split(","); return renderCompare(); }
+  const cr = e.target.closest("[data-cmpper]"); if (cr) { cmpPer = cr.dataset.cmpper; const y = scrollY; renderCompare(); return scrollTo(0, y); }
+  if (e.target.closest("[data-cmpclear]")) { CMP = []; return renderCompare(); }
+  const cc = e.target.closest("[data-cmpcopy]"); if (cc) { navigator.clipboard.writeText(location.href).then(() => cc.textContent = "Link copied", () => cc.textContent = "Copy the address bar instead"); return; }
   const b = e.target.closest("[data-sub]"); if (b) { lgSub = b.dataset.sub; return renderLeague(); }
   const fg = e.target.closest("[data-fgrp]"); if (fg) { formGrp = fg.dataset.fgrp; return renderForm(); }
   const ug = e.target.closest("[data-ugrp]"); if (ug) { upGrp = ug.dataset.ugrp; return renderUpcoming(); }
@@ -1371,12 +1474,13 @@ $("#league").addEventListener("click", e => {
 });
 $("#league").addEventListener("keydown", e => { const n = e.target.closest("[data-p]"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = "#" + n.dataset.p; } });
 $("#league").addEventListener("change", e => { const af = e.target.dataset.af; if (af) { AF[af] = e.target.value; return renderAll(); }
-  if (e.target.dataset.cmp != null) { const p = P.find(x => cmpLabel(x) === e.target.value); CMP[+e.target.dataset.cmp] = p ? p.slug : ""; return renderCompare(); } if (e.target.id === "lgp") { lgPlayer = e.target.value; renderLeague(); } });
+  if (e.target.id === "lgp") { lgPlayer = e.target.value; renderLeague(); } });
 $("#league").addEventListener("input", e => { if (e.target.id !== "allq") return;
   allQ = e.target.value; const pos = e.target.selectionStart; renderAll(); const i = $("#allq"); i.focus(); i.setSelectionRange(pos, pos); });
 $("#sitetabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) location.hash = "#" + b.dataset.tab; });
 function showTab(t) {
-  $$("#sitetabs [data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+  $$("#sitetabs [data-tab]").forEach(b => { const on = b.dataset.tab === (t === "depth" ? "watchlist" : t); b.setAttribute("aria-selected", on);
+    if (on) { let s = b.parentElement; while (s && s.scrollWidth <= s.clientWidth + 1 && s.id !== "sitetabs") s = s.parentElement; if (s) s.scrollLeft += b.getBoundingClientRect().left - s.getBoundingClientRect().left - (s.clientWidth - b.offsetWidth) / 2; } });
   $("#watch").hidden = t !== "watch"; $("#league").hidden = t === "watch";
   if (t === "watch") render(); else { lgTab = t; renderLeague(); }
 }
@@ -1384,10 +1488,13 @@ function fromHash() {
   const h = location.hash.slice(1), p = P.find(x => x.slug === h);
   const watch = DATA.site !== "canadians";  // the Canadians tracker has no Player Watch tab: pop-ups open over the tables
   if (p) { if (watch) showTab("watch"); else if (!lgTab || $("#league").hidden) showTab("international"); openPlayer(p); return; }
+  if (h.startsWith("compare=")) CMP = [...new Set(h.slice(8).split(","))].filter(s => P.some(x => x.slug === s && x.covered)).slice(0, 3);
   closePlayer();
+  if (h.startsWith("compare=")) return showTab("compare");
   showTab(TABS[h] || (h === "watch" && watch) || ["yesterday", "form", "upcoming", "watchlist", "depth", "compare"].includes(h) || (h === "all" && !watch) ? h : "international");  // the daily email links to #yesterday
 }
 addEventListener("hashchange", fromHash);
+picker($("#gq"), () => true, p => { $("#gq").blur(); location.hash = "#" + p.slug; });
 fromHash();
 </script>
 </body>
