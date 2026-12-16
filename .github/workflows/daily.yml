@@ -1,0 +1,59 @@
+# Rebuilds the site every morning and publishes it to GitHub Pages. No secrets are needed for that: every source is open.
+# The email is optional: it goes out only when GMAIL_ADDRESS, GMAIL_APP_PASSWORD and EMAIL_TO are set as repository secrets.
+name: Daily refresh
+on:
+  schedule:
+    - cron: "30 12 * * *"   # 7:30 Toronto in winter, 8:30 in summer; GitHub often starts late
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: "Send the morning email (needs the three email secrets)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: daily-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4   # finished games and player photos, so each run only downloads what is new
+        with:
+          path: |
+            data/raw
+            docs/img
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+      - name: First run starts from the saved season so far
+        run: test -d data/raw/games/acb || tar -xzf data/seed.tar.gz
+      - run: python -u build.py
+      - run: python check.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: docs }
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Email preview
+        env: { SITE_URL: "${{ steps.deploy.outputs.page_url }}" }
+        run: python email_daily.py --dry-run
+      - uses: actions/upload-artifact@v4
+        with: { name: email-preview, path: email.html }
+      - name: Send the morning email
+        if: github.event_name == 'schedule' || inputs.send_email
+        env:
+          SITE_URL: ${{ steps.deploy.outputs.page_url }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          if [ -n "$GMAIL_ADDRESS" ] && [ -n "$GMAIL_APP_PASSWORD" ] && [ -n "$EMAIL_TO" ]; then python email_daily.py; else echo "No email secrets set, so no email was sent."; fi
